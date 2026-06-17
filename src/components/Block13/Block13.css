@@ -1,0 +1,627 @@
+/* ==========================================================================
+   Блок 13 — футер: два футера, логотип, подписка, навигация, нижняя полоса
+   ========================================================================== */
+
+/* Фон #000 на всю ширину экрана. Отступ сверху 50px — пространство от предпоследнего блока */
+.block13 {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 100%;
+  min-height: 717px;
+  margin: 50px 0 0;
+  padding: 48px var(--page-padding-x) 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  background: #000;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.block13__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+}
+
+/* Первый футер */
+.block13__footer1 {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 1px 4px 0 rgba(25, 33, 61, 0.08);
+  background: #000;
+}
+
+.block13__footer1-inner {
+  display: flex;
+  padding: 0 80px 0 32px;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 40px;
+}
+
+/* Левый грид */
+.block13__grid {
+  display: flex;
+  padding-top: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 303px;
+}
+
+.block13__logo {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.block13__logo-icon {
+  width: auto;
+  height: 22px;
+  object-fit: contain;
+}
+
+.block13__logo-text {
+  width: auto;
+  height: 22px;
+  object-fit: contain;
+}
+
+.block13__tagline {
+  margin: 0;
+  width: 303.454px;
+  max-width: 100%;
+  color: #6D758F;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.block13__email-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Толщина поля на ~30% меньше (padding 22→15 по вертикали) */
+.block13__email-input {
+  display: flex;
+  padding: 15px 16px;
+  align-items: center;
+  border: none;
+  border-radius: 57px;
+  background: #FFF;
+  color: #414348;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+
+.block13__email-input::placeholder {
+  color: #98A0B8;
+  text-align: left;
+}
+
+.block13__email-btn {
+  display: flex;
+  padding: 20px 40px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  border-radius: 42px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: -0.32px;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.block13__email-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Иконка+почта и иконка+телефон в одну строчку каждый, без переноса */
+.block13__contacts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.block13__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: #6D758F;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.block13__contact[href^="mailto"] {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.block13__contact:hover {
+  color: #B4B9C9;
+}
+
+.block13__contact-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Вертикальная линия */
+.block13__vline {
+  width: 1px;
+  min-height: 318px;
+  background: rgba(225, 228, 237, 0.50);
+  flex-shrink: 0;
+}
+
+/* Навигация справа */
+.block13__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 48px;
+  padding-top: 48px;
+}
+
+.block13__nav-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.block13__nav-title {
+  color: #6D758F;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.block13__nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.block13__nav-link {
+  color: #B4B9C9;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.block13__nav-link:hover {
+  color: #fff;
+}
+
+/* Горизонтальная линия */
+.block13__hline {
+  width: 100%;
+  height: 1px;
+  background: rgba(225, 228, 237, 0.50);
+}
+
+/* Второй футер */
+.block13__footer2 {
+  display: flex;
+  width: 100%;
+  min-height: 110px;
+  padding: 32px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-top: 1px solid rgba(225, 228, 237, 0.50);
+  box-sizing: border-box;
+}
+
+.block13__footer2-left {
+  display: flex;
+  width: 321px;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.block13__footer2-line {
+  margin: 0;
+  color: #6D758F;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.block13__footer2-center,
+.block13__footer2-right {
+  color: #6D758F;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.block13__footer2-center:hover,
+.block13__footer2-right:hover {
+  color: #B4B9C9;
+}
+
+/* Водяной знак: по нижней границе блока, на всю ширину экрана, градиент белый→серый */
+.block13__watermark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: clamp(60px, 22vw, 271px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #4E4E4E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.block13__container {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 120px; /* резерв под водяной знак, чтобы текст не наслаивался */
+}
+
+/* Адаптив */
+@media (max-width: 1200px) {
+  .block13__footer1-inner {
+    padding: 0 48px 0 28px;
+    gap: 32px;
+  }
+
+  .block13__grid {
+    padding-top: 40px;
+  }
+
+  .block13__nav {
+    padding-top: 40px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .block13 {
+    padding: 40px 20px 0;
+    gap: 40px;
+    min-height: auto;
+  }
+
+  .block13__footer1-inner {
+    flex-direction: column;
+    padding: 0 32px 32px 32px;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .block13__vline {
+    width: 100%;
+    min-height: 1px;
+    height: 1px;
+  }
+
+  .block13__nav {
+    flex-wrap: wrap;
+    padding-top: 24px;
+    gap: 32px;
+  }
+
+  .block13__grid {
+    padding-top: 32px;
+    max-width: 100%;
+  }
+
+  /* Нижняя полоса: левый блок на всю ширину, ссылки — в одну строку под ним */
+  .block13__footer2 {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px 32px;
+    padding: 28px 24px;
+    min-height: auto;
+  }
+
+  .block13__footer2-left {
+    width: 100%;
+    flex-basis: 100%;
+    max-width: none;
+    align-items: center;
+  }
+
+  .block13__footer2-line {
+    text-align: center;
+  }
+
+  .block13__footer2-center,
+  .block13__footer2-right {
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  /* Водяной знак «avenir team» — меньше на 1024px, чтобы меньше перекрывать текст */
+  .block13__watermark {
+    font-size: clamp(48px, 16vw, 140px);
+  }
+
+  .block13__container {
+    padding-bottom: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block13 {
+    min-height: auto;
+    padding: 32px 20px 0;
+    gap: 28px;
+  }
+
+  .block13__footer1-inner {
+    padding: 0 var(--page-padding-x) 24px;
+  }
+
+  .block13__footer1 {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .block13__grid {
+    padding-top: 24px;
+    gap: 16px;
+  }
+
+  .block13__tagline {
+    font-size: 15px;
+  }
+
+  .block13__email-input {
+    padding: 14px 14px;
+  }
+
+  .block13__email-btn {
+    padding: 18px 36px;
+    font-size: 15px;
+  }
+
+  .block13__contacts {
+    gap: 16px;
+  }
+
+  .block13__contact {
+    font-size: 15px;
+  }
+
+  .block13__contact-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .block13__footer2 {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 20px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .block13__footer2-left {
+    align-items: center;
+  }
+
+  .block13__watermark {
+    font-size: clamp(56px, 18vw, 120px);
+  }
+
+  .block13__container {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block13 {
+    padding: 24px 16px 0;
+    gap: 24px;
+  }
+
+  .block13__footer1-inner {
+    padding: 0 var(--page-padding-x) 20px;
+  }
+
+  .block13__grid {
+    padding-top: 20px;
+    gap: 14px;
+  }
+
+  .block13__logo {
+    gap: 12px;
+  }
+
+  .block13__logo-icon,
+  .block13__logo-text {
+    height: 18px;
+  }
+
+  .block13__tagline {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .block13__email-form {
+    gap: 10px;
+  }
+
+  .block13__email-input {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .block13__email-btn {
+    padding: 16px 28px;
+    font-size: 14px;
+    border-radius: 36px;
+  }
+
+  .block13__contacts {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .block13__contact {
+    font-size: 14px;
+  }
+
+  .block13__contact-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .block13__nav {
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 20px;
+  }
+
+  .block13__nav-col {
+    gap: 20px;
+  }
+
+  .block13__nav-links {
+    gap: 20px;
+  }
+
+  .block13__nav-title,
+  .block13__nav-link {
+    font-size: 15px;
+  }
+
+  .block13__footer2 {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .block13__footer2-left {
+    width: 100%;
+    align-items: center;
+  }
+
+  .block13__footer2-line,
+  .block13__footer2-center,
+  .block13__footer2-right {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .block13__watermark {
+    font-size: clamp(44px, 14vw, 80px);
+  }
+
+  .block13__container {
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 360px) {
+  .block13 {
+    padding: 20px 12px 0;
+    gap: 20px;
+  }
+
+  .block13__footer1-inner {
+    padding: 0 var(--page-padding-x) 16px;
+  }
+
+  .block13__logo-icon,
+  .block13__logo-text {
+    height: 16px;
+  }
+
+  .block13__tagline {
+    font-size: 13px;
+  }
+
+  .block13__email-btn {
+    padding: 14px 24px;
+    font-size: 13px;
+  }
+
+  .block13__contact {
+    font-size: 13px;
+  }
+
+  .block13__footer2 {
+    padding: 16px 12px;
+  }
+
+  .block13__footer2-line,
+  .block13__footer2-center,
+  .block13__footer2-right {
+    font-size: 13px;
+  }
+
+  .block13__watermark {
+    font-size: clamp(36px, 12vw, 60px);
+  }
+
+  .block13__container {
+    padding-bottom: 48px;
+  }
+}

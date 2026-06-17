@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Блок 3 — Модели сотрудничества: 2 карточки + текст с кнопкой
+   ========================================================================== */
+
+.block3 {
+  margin: 109px auto 0;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.block3__inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: clamp(24px, 3vw, 48px);
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+.block3__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 408px));
+  align-items: stretch;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Карточки чуть шире, border-radius 24px */
+.block3__card {
+  display: block;
+  width: 100%;
+  max-width: 408px;
+  height: 248px;
+  border-radius: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  padding: 28px 25px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #fff;
+  font-family: var(--font-main), Manrope, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 100%;
+  text-align: left;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.block3__card:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.block3__card--1 {
+  background: radial-gradient(171.45% 107.68% at 24.61% 77.03%, #cbb5ff, #666), linear-gradient(#bababa, #bababa);
+}
+
+.block3__card--2 {
+  background: linear-gradient(221.27deg, #c7c7c7, #424242), linear-gradient(#bababa, #bababa);
+}
+
+/* Фото в карточке 1 — как в Figma (frameChild) */
+.block3__card--1 .block3__card-deco {
+  position: absolute;
+  top: 81.31px;
+  left: 125px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Фото в карточке 2 — как в Figma (frameItem) */
+.block3__card--2 .block3__card-deco {
+  position: absolute;
+  top: -90px;
+  left: 183px;
+  width: 299px;
+  height: 419px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.block3__card-text {
+  position: absolute;
+  top: 28px;
+  left: 25px;
+  right: 60px;
+  display: block;
+  z-index: 1;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.block3__card-arrow {
+  position: absolute;
+  top: 28px;
+  right: 25px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: #fff;
+  z-index: 1;
+}
+
+/* Блок с текстом и кнопкой — справа от карточек, прижат к правому краю */
+.block3__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-width: 0;
+  flex-shrink: 0;
+  flex-basis: clamp(360px, 28vw, 527px);
+  width: auto;
+  margin-left: 0;
+  align-self: center;
+}
+
+.block3__title {
+  width: 527px;
+  max-width: 100%;
+  margin: 0;
+  min-height: 148px;
+  display: flex;
+  align-items: center;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -1px;
+}
+
+.block3__btn {
+  display: flex;
+  padding: 18.953px 47.382px;
+  justify-content: center;
+  align-items: center;
+  gap: 11.845px;
+  border-radius: 49.751px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 18.953px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.block3__btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Адаптив под 1440px: карточки и отступы чуть уже, чтобы всё помещалось */
+@media (max-width: 1440px) {
+  .block3__inner {
+    gap: 32px;
+  }
+  .block3__cards {
+    grid-template-columns: repeat(2, minmax(250px, 1fr));
+  }
+  .block3__card {
+    height: 232px;
+    max-width: none;
+  }
+  .block3__content {
+    width: 480px;
+    min-width: 0;
+  }
+  .block3__title {
+    width: 100%;
+    font-size: clamp(48px, 5vw, 64px);
+  }
+}
+
+/* Адаптив: переход в колонку с 1300px, чтобы не заходило за край экрана (~1261px и меньше) */
+@media (max-width: 1300px) {
+  .block3__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    max-width: none;
+  }
+  .block3__content {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    gap: 24px;
+    width: 100%;
+    max-width: none;
+    min-height: 72px;
+    margin-left: 0;
+  }
+  .block3__cards {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .block3__card {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 280px;
+    max-width: 100%;
+    width: auto;
+    height: 200px;
+  }
+  .block3__card-text {
+    font-size: 22px;
+    line-height: 1.15;
+    right: 50px;
+  }
+  .block3__title {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(36px, 5vw, 48px);
+    min-height: auto;
+    width: auto;
+    flex: 0 0 auto;
+    line-height: 1.1;
+  }
+  .block3__btn {
+    flex-shrink: 0;
+  }
+  .block3__card--1 .block3__card-deco {
+    top: 60px;
+    left: 90px;
+    width: 80%;
+    max-width: 180px;
+  }
+  .block3__card--2 .block3__card-deco {
+    top: -70px;
+    left: 130px;
+    width: 240px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block3 {
+    margin-top: 72px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block3__inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+  /* Заголовок и кнопка: перенос при нехватке места */
+  .block3__content {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .block3__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: auto;
+    font-size: clamp(28px, 5.5vw, 42px);
+    width: auto;
+  }
+  .block3__btn {
+    flex-shrink: 0;
+    padding: 16px 40px;
+    font-size: 16px;
+  }
+  .block3__cards {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: 100%;
+  }
+  .block3__card {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    height: 200px;
+  }
+  .block3__card-text {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .block3 {
+    margin-top: 56px;
+    padding: 0 var(--page-padding-x);
+  }
+  /* На узком экране кнопка под заголовком, чтобы не обрезалась */
+  .block3__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .block3__card {
+    height: 200px;
+    padding: 24px 20px;
+  }
+  .block3__card-text {
+    top: 24px;
+    left: 20px;
+    right: 52px;
+    font-size: 22px;
+  }
+  .block3__card-arrow {
+    top: 24px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+  }
+  .block3__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+  .block3__btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    border-radius: 42px;
+  }
+}

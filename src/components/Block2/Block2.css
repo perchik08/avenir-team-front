@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Блок 2 — текстовая секция (91px от нижней границы блока 1)
+   ========================================================================== */
+
+.block2 {
+  margin: 91px auto 0;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block2__text {
+  width: 100%;
+  margin: 0;
+  color: #000; /* fallback, если градиент не поддерживается */
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 107%;
+  letter-spacing: 0;
+}
+
+/* Градиент текста по макету Figma: #000000 → #8F8F8F слева направо */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .block2__text {
+    background: linear-gradient(90deg, #000000 0%, #8F8F8F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+@media (max-width: 1024px) {
+  .block2__text {
+    font-size: clamp(36px, 5.5vw, 64px);
+  }
+}
+
+@media (max-width: 768px) {
+  .block2 {
+    margin-top: 60px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block2__text {
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: -0.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block2 {
+    margin-top: 48px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block2__text {
+    font-size: clamp(22px, 5vw, 32px);
+    letter-spacing: 0;
+  }
+}

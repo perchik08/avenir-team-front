@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Avenir Team — глобальные стили (React)
+   ========================================================================== */
+
+@import '../components/rich-text/rich-text.css';
+@import '../features/blog/blog.css';
+@import '../features/cases/cases.css';
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #0f0f10;
+  --color-text: #0f0f10;
+  --color-nav-grey-bg: #f0f0f0;
+  --color-nav-active-bg: #ffffff;
+  --color-nav-inactive: #666666;
+  --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --type-hero-title: clamp(44px, 5vw, 64px);
+  --type-page-title: clamp(38px, 6vw, 72px);
+  --type-section-title: clamp(36px, 4.4vw, 58px);
+  --type-section-title-compact: clamp(30px, 3.6vw, 44px);
+  --header-height: 72px;
+  --radius-pill: 999px;
+  --container-max: 1280px;
+  --safe-container-max: 1200px;
+  --safe-container-padding: 32px;
+  /* Отступы по бокам для всего сайта (контент на весь экран) */
+  --page-padding-x: 40px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --safe-container-padding: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --safe-container-padding: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+main {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}

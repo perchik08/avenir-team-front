@@ -1,0 +1,91 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cases",
+  "info": {
+    "singularName": "case",
+    "pluralName": "cases",
+    "displayName": "Case",
+    "description": "Case study for the public cases section with taxonomy, rich content, SEO metadata, and legacy redirect support"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 600,
+      "required": true
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag"
+    },
+    "contentMarkdown": {
+      "type": "customField",
+      "customField": "global::markdown-content"
+    },
+    "clientName": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "projectType": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "technologies": {
+      "type": "json"
+    },
+    "publicationNotes": {
+      "type": "text"
+    },
+    "date": {
+      "type": "date"
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "isFeatured": {
+      "type": "boolean",
+      "default": false
+    },
+    "legacyProjectId": {
+      "type": "integer"
+    }
+  }
+}

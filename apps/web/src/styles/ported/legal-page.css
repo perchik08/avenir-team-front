@@ -1,0 +1,128 @@
+/* Общие стили для страниц «Пользовательское соглашение» и «Политика конфиденциальности» */
+
+.legal-page {
+  min-height: 100vh;
+  background: var(--color-white, #fff);
+  padding: calc(var(--header-height, 72px) + 32px) 0 80px;
+}
+
+.legal-page__inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  box-sizing: border-box;
+}
+
+.legal-page__back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: #666;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legal-page__back:hover {
+  color: #8158FF;
+}
+
+.legal-page__title {
+  margin: 0 0 12px;
+  color: #000;
+  font-family: var(--font-main);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.legal-page__updated {
+  margin: 0 0 40px;
+  color: #888;
+  font-size: 14px;
+}
+
+.legal-page__section {
+  margin-bottom: 36px;
+}
+
+.legal-page__section h2 {
+  margin: 0 0 16px;
+  color: #1a1a1a;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.legal-page__section p {
+  margin: 0 0 12px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.legal-page__section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-page__section ul {
+  margin: 8px 0 16px;
+  padding-left: 24px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.legal-page__section li {
+  margin-bottom: 6px;
+}
+
+.legal-page__footer-links {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.legal-page__link {
+  color: #8158FF;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.legal-page__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .legal-page {
+    padding: calc(var(--header-height, 72px) + 24px) 0 60px;
+  }
+
+  .legal-page__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .legal-page__back {
+    margin-bottom: 24px;
+  }
+
+  .legal-page__updated {
+    margin-bottom: 32px;
+  }
+
+  .legal-page__section {
+    margin-bottom: 28px;
+  }
+
+  .legal-page__section h2 {
+    font-size: 18px;
+  }
+
+  .legal-page__section p,
+  .legal-page__section ul {
+    font-size: 15px;
+  }
+}

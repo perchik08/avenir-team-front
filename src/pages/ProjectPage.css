@@ -1,0 +1,301 @@
+/* Страница проекта — в стиле сайта (TeamMemberPortfolioPage, Block7) */
+
+.page-project {
+  min-height: 100vh;
+  background: var(--color-white, #fff);
+  padding-top: 120px;
+  padding-bottom: 120px;
+  overflow-x: hidden;
+}
+
+.page-project__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.page-project__back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 40px;
+  color: #666;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.page-project__back:hover {
+  color: #8158FF;
+}
+
+.page-project__error {
+  margin: 0 0 24px;
+  color: #666;
+  font-family: var(--font-main);
+  font-size: 18px;
+}
+
+.page-project__btn {
+  display: inline-flex;
+  padding: 14px 28px;
+  border-radius: 24px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-project__hero {
+  margin-bottom: 48px;
+}
+
+.page-project__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0 0 32px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.page-project__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-project__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d2a35 0%, #1f1d24 50%, #1a1a1a 100%);
+}
+
+.page-project__name {
+  margin: 0 0 16px;
+  color: #000;
+  font-family: var(--font-main);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.page-project__desc {
+  margin: 0;
+  color: #333;
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.page-project__section {
+  margin-bottom: 40px;
+}
+
+.page-project__section-title {
+  margin: 0 0 16px;
+  color: #000;
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.page-project__text {
+  margin: 0;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: #1a1a1a;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.page-project__section_result .page-project__text {
+  background: rgba(141, 130, 162, 0.25);
+}
+
+.page-project__result {
+  margin: 0;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: rgba(141, 130, 162, 0.25);
+  color: #000;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.page-project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-project__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: rgba(129, 88, 255, 0.12);
+  color: #8158FF;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.page-project__link:hover {
+  background: rgba(129, 88, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .page-project {
+    padding-top: 96px;
+    padding-bottom: 80px;
+  }
+
+  .page-project__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-project__media {
+    margin-bottom: 24px;
+    border-radius: 20px;
+  }
+
+  .page-project__name {
+    font-size: 28px;
+  }
+
+  .page-project__desc {
+    font-size: 16px;
+  }
+
+  .page-project__section-title {
+    font-size: 16px;
+  }
+
+  .page-project__text,
+  .page-project__result {
+    padding: 20px 24px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-project {
+    padding-top: 80px;
+    padding-bottom: 64px;
+  }
+
+  .page-project__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-project__back {
+    margin-bottom: 28px;
+    font-size: 14px;
+  }
+
+  .page-project__hero {
+    margin-bottom: 32px;
+  }
+
+  .page-project__media {
+    margin-bottom: 20px;
+    border-radius: 16px;
+  }
+
+  .page-project__name {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .page-project__desc {
+    font-size: 15px;
+  }
+
+  .page-project__section {
+    margin-bottom: 28px;
+  }
+
+  .page-project__section-title {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .page-project__text,
+  .page-project__result {
+    padding: 16px 18px;
+    font-size: 14px;
+    border-radius: 12px;
+    line-height: 1.5;
+  }
+}
+
+/* 425px — плотная адаптация для узких экранов */
+@media (max-width: 425px) {
+  .page-project {
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+
+  .page-project__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-project__back {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .page-project__media {
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .page-project__name {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .page-project__desc {
+    font-size: 14px;
+  }
+
+  .page-project__section {
+    margin-bottom: 24px;
+  }
+
+  .page-project__section-title {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* Карточка Результат — на всю ширину, без лишних отступов */
+  .page-project__text,
+  .page-project__result {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .page-project__link {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}

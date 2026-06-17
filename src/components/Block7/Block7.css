@@ -1,0 +1,518 @@
+/* ==========================================================================
+   Блок 7 — «Наши работы»: карточки проектов в стиле Figma (тёмная панель + медиа)
+   ========================================================================== */
+
+.block7 {
+  margin: 120px auto 0;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block7__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+}
+
+.block7__header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.block7__title {
+  margin: 0;
+  max-width: 60%;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: clamp(40px, 5vw, 56px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: -1px;
+}
+
+.block7__btn {
+  display: flex;
+  padding: 18.953px 47.382px;
+  justify-content: center;
+  align-items: center;
+  gap: 11.845px;
+  border-radius: 49.751px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 18.953px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.block7__btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Список проектов */
+.block7__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.block7__item {
+  margin: 0;
+}
+
+/* Карточка проекта — на всю ширину блока */
+.block7__card {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #252525;
+  min-height: 560px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.block7__card:hover {
+  box-shadow: 0 18px 42px rgba(13, 13, 13, 0.2);
+}
+
+.block7__card:focus-visible {
+  outline: 2px solid #cbb5ff;
+  outline-offset: 4px;
+}
+
+/* Scroll-reveal анимация карточек */
+.block7__card_animated {
+  opacity: 0;
+  transform: translateY(60px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.block7__card_visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== Стили карточки (все проекты) ===== */
+.block7__card_winbi {
+  text-decoration: none;
+  color: inherit;
+}
+
+.block7__card-winbi-inner {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 560px;
+}
+
+.block7__card-winbi-content {
+  position: relative;
+  flex: 0 0 48%;
+  max-width: 48%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.block7__card-winbi-title {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #fff;
+}
+
+.block7__card-winbi-paragraph {
+  margin: 0;
+  font-size: clamp(14px, 2.5vw, 18px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+}
+
+.block7__card-winbi-label {
+  font-size: 18px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #fff;
+}
+
+.block7__card-winbi-label:nth-of-type(1) {
+  margin-top: 8px;
+}
+
+.block7__card-winbi-label_goal {
+  margin-top: 16px;
+}
+
+.block7__card-winbi-text {
+  margin: 0;
+  font-size: clamp(13px, 1.8vw, 15px);
+  letter-spacing: 0;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.block7__card-winbi-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.block7__card-winbi-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px 18px;
+  border-radius: 24px;
+  color: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 150% at 15% 110%, rgba(203, 181, 255, 0.95) 0%, rgba(119, 106, 150, 0.92) 48%, rgba(82, 82, 82, 0.92) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(14, 14, 14, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.block7__card-winbi-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.12) 100%);
+  pointer-events: none;
+}
+
+.block7__card:hover .block7__card-winbi-pill {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 28px rgba(14, 14, 14, 0.28);
+  filter: brightness(1.03);
+}
+
+.block7__card-winbi-pill_goal {
+  background:
+    radial-gradient(120% 160% at 18% 110%, rgba(173, 232, 140, 0.95) 0%, rgba(145, 196, 112, 0.93) 45%, rgba(95, 117, 77, 0.92) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.block7__card-winbi-pill_result {
+  background:
+    radial-gradient(126.61% 120.34% at 35.61% 103.5%, #cbb5ff 0%, #9a8ec2 43%, #666 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.block7__card-winbi-pill-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.block7__card-winbi-pill-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(14px, 1.95vw, 16px);
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.35;
+}
+
+/* Десктоп: фото справа, большой отступ сверху */
+.block7__card-winbi-media {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  left: 50%;
+  overflow: hidden;
+  border-radius: 24px 0 0 0;
+  z-index: 0;
+}
+
+/* Кнопка «Подробнее» — в верхний правый угол карточки (десктоп) */
+.block7__card-winbi-more {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.block7__card-winbi-more_tg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.block7__card-winbi-more_tg:hover {
+  background: rgba(203, 181, 255, 0.26);
+  border-color: rgba(203, 181, 255, 0.52);
+  transform: translateY(-1px);
+}
+
+.block7__card-winbi-more_desktop {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+}
+
+.block7__card-winbi-more_mobile {
+  display: none;
+}
+
+.block7__card-winbi-header {
+  display: block;
+}
+
+.block7__card-winbi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 24px 0 0 0;
+}
+
+.block7__card-winbi-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d2a35 0%, #1f1d24 50%, #252525 100%);
+  border-radius: 24px 0 0 0;
+}
+
+/* Планшет и мобильные: фото сверху, текст снизу */
+@media (max-width: 900px) {
+  .block7__card {
+    min-height: auto;
+  }
+
+  .block7__card-winbi-inner {
+    flex-direction: column;
+    padding-top: 0;
+    min-height: auto;
+  }
+
+  .block7__card-winbi-content {
+    flex: none;
+    max-width: none;
+    order: 1;
+    padding: 20px 20px 24px;
+  }
+
+  .block7__card-winbi-media {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    order: -1;
+    width: 100%;
+    height: 240px;
+    min-height: 240px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .block7__card-winbi-img {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .block7 {
+    margin-top: 96px;
+    padding: 0 var(--page-padding-x);
+  }
+
+  .block7__title {
+    font-size: clamp(40px, 4.5vw, 64px);
+  }
+
+  .block7__btn {
+    padding: 16px 40px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block7 {
+    margin-top: 80px;
+    padding: 0 var(--page-padding-x);
+  }
+
+  .block7__header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .block7__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(32px, 5vw, 48px);
+  }
+
+  .block7__btn {
+    flex-shrink: 0;
+  }
+
+  .block7__list {
+    gap: 24px;
+  }
+
+  /* Карточки: фото сверху, «Подробнее» в одну строку с названием, без отступов */
+  .block7__card-winbi-more_desktop {
+    display: none;
+  }
+
+  .block7__card-winbi-more_mobile {
+    display: inline;
+    flex-shrink: 0;
+  }
+
+  .block7__card-winbi-header {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .block7__card-winbi-title {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .block7__card-winbi-inner {
+    padding: 0;
+  }
+
+  .block7__card-winbi-content {
+    padding: 16px 16px 20px;
+    gap: 8px;
+  }
+
+  .block7__card-winbi-media {
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block7 {
+    margin-top: 64px;
+    padding: 0 var(--page-padding-x);
+  }
+
+  .block7__inner {
+    gap: 28px;
+  }
+
+  .block7__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+
+  .block7__btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    border-radius: 42px;
+  }
+
+  .block7__list {
+    gap: 20px;
+  }
+
+  .block7__card {
+    border-radius: 20px;
+  }
+
+  /* Карточки на узких экранах — фото сверху */
+  .block7__card_winbi {
+    min-height: 500px;
+  }
+
+  .block7__card-winbi-inner {
+    min-height: 500px;
+  }
+
+  .block7__card-winbi-media {
+    height: 200px;
+    min-height: 200px;
+  }
+
+  .block7__card-winbi-content {
+    padding: 12px 16px 20px;
+  }
+
+  .block7__card-winbi-actions {
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .block7__card-winbi-pill {
+    padding: 14px 16px 16px;
+  }
+}
+
+@media (max-width: 425px) {
+  .block7__card-winbi-media {
+    height: 260px;
+    min-height: 260px;
+  }
+
+  .block7__card-winbi-content {
+    padding: 12px 12px 16px;
+  }
+}

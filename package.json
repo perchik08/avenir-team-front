@@ -1,0 +1,26 @@
+{
+  "name": "avenir-team",
+  "private": true,
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:cms": "pnpm --filter cms develop",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter web build",
+    "build:cms": "pnpm --filter cms build",
+    "check:ci": "pnpm lint && pnpm test && pnpm build:web && pnpm build:cms && pnpm check:deployment",
+    "check:deployment": "docker compose --env-file apps/cms/.env.production.example -f compose.production.yml config >/dev/null && bash -n deploy/scripts/backup-postgres.sh deploy/scripts/restore-postgres.sh",
+    "check:env": "node scripts/check-env.mjs",
+    "check:launch-smoke": "node scripts/launch-smoke.mjs",
+    "check:legacy-projects": "node scripts/assert-legacy-project-migration.mjs",
+    "lint": "pnpm -r lint",
+    "migrate:projects": "node scripts/migrate-projects-to-cases.ts",
+    "migrate:projects:dry": "node scripts/migrate-projects-to-cases.ts --dry-run",
+    "test": "node scripts/assert-task-22-unit-static.mjs && node scripts/assert-task-22-strapi-client.mjs && node scripts/assert-seo-task.mjs && node scripts/assert-markdown-content.mjs && node scripts/assert-task-22-e2e-smoke.mjs && pnpm -r --filter cms test",
+    "test:web": "node scripts/assert-task-22-unit-static.mjs && node scripts/assert-task-22-strapi-client.mjs && node scripts/assert-seo-task.mjs && node scripts/assert-markdown-content.mjs && node scripts/assert-task-22-e2e-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

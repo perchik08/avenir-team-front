@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Блок 10 — отзывы клиентов: заголовок + 4 карточки в ряд
+   ========================================================================== */
+
+.block10 {
+  margin: 120px auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block10__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--safe-container-max);
+  margin-inline: auto;
+  padding-inline: var(--safe-container-padding);
+  box-sizing: border-box;
+}
+
+.block10__title {
+  margin: 0;
+  align-self: stretch;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: var(--type-section-title);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: 0;
+}
+
+.block10__title-accent {
+  color: #CBB5FF;
+}
+
+/* Четыре карточки в одну строчку с равными отступами */
+.block10__row {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.block10__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Подблок: фото + имя и должность справа */
+.block10__profile {
+  display: flex;
+  padding: 10px;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+  border-radius: 24px;
+  background: #F5F5F5;
+}
+
+.block10__profile-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.block10__profile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.block10__profile-name {
+  margin: 0;
+  align-self: stretch;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: 0;
+}
+
+.block10__profile-role {
+  margin: 0;
+  align-self: stretch;
+  color: rgba(0, 0, 0, 0.64);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 116%;
+  letter-spacing: 0;
+}
+
+/* Подблок: кавычка + текст отзыва */
+.block10__quote {
+  display: flex;
+  padding: 30px 9.75px 29.602px 11px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: stretch;
+  border-radius: 24px;
+  background: #F5F5F5;
+}
+
+/* Кавычка — крупная типографская открывающая „ (U+201C), как в макете */
+.block10__quote-icon {
+  flex-shrink: 0;
+  color: #CBB5FF;
+  font-family: var(--font-main);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 0.85;
+  margin-top: -0.1em;
+}
+
+.block10__quote-text {
+  margin: 0;
+  align-self: stretch;
+  color: rgba(0, 0, 0, 0.64);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 116%;
+  letter-spacing: 0;
+}
+
+/* Адаптив */
+@media (max-width: 1200px) {
+  .block10__row {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .block10__card {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .block10 {
+    margin-top: 96px;
+  }
+
+  .block10__title {
+    font-size: var(--type-section-title);
+  }
+
+  .block10__row {
+    gap: 20px;
+  }
+}
+
+/* Десктоп: скрыть мобильную версию */
+.block10__row_mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .block10 {
+    margin-top: 80px;
+  }
+
+  .block10__inner {
+    gap: 32px;
+  }
+
+  .block10__title {
+    font-size: var(--type-section-title-compact);
+  }
+
+  /* Десктоп-версия скрыта, мобильная: автор + цитата друг за другом */
+  .block10__row_desktop {
+    display: none;
+  }
+
+  .block10__row_mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .block10__card_compact {
+    flex: none;
+    gap: 12px;
+  }
+
+  .block10__card_compact .block10__profile {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .block10__card_compact .block10__profile-photo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .block10__card_compact .block10__profile-name {
+    font-size: 16px;
+  }
+
+  .block10__card_compact .block10__profile-role {
+    font-size: 13px;
+  }
+
+  .block10__card_compact .block10__quote {
+    padding: 12px 14px;
+  }
+
+  .block10__card_compact .block10__quote-icon {
+    font-size: 30px;
+  }
+
+  .block10__card_compact .block10__quote-text {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .block10__row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .block10__card {
+    flex: none;
+    min-width: 0;
+  }
+
+  .block10__quote-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block10 {
+    margin-top: 64px;
+  }
+
+  .block10__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+
+  .block10__profile {
+    padding: 8px;
+  }
+
+  .block10__profile-name {
+    font-size: 20px;
+  }
+
+  .block10__profile-role {
+    font-size: 14px;
+  }
+
+  .block10__quote {
+    padding: 20px 12px;
+  }
+
+  .block10__quote-text {
+    font-size: 16px;
+  }
+}

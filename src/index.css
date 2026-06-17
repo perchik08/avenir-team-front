@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Avenir Team — глобальные стили (React)
+   ========================================================================== */
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #0f0f10;
+  --color-text: #0f0f10;
+  --color-nav-grey-bg: #f0f0f0;
+  --color-nav-active-bg: #ffffff;
+  --color-nav-inactive: #666666;
+  --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --header-height: 72px;
+  --radius-pill: 999px;
+  --container-max: 1280px;
+  /* Отступы по бокам для всего сайта (контент на весь экран) */
+  --page-padding-x: 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}

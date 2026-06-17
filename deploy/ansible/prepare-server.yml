@@ -1,0 +1,325 @@
+---
+- name: Prepare Avenir production server
+  hosts: all
+  become: true
+  gather_facts: true
+
+  vars:
+    app_user: avenir
+    app_group: avenir
+    app_dir: /opt/avenir
+    app_domain: avenir-team.ru
+    cms_domain: cms.avenir-team.ru
+    timezone: Europe/Moscow
+    ssh_port: 22
+    swap_file: /swapfile
+    swap_size: 4G
+    docker_log_max_size: 50m
+    docker_log_max_file: "5"
+    docker_apt_keyring: /etc/apt/keyrings/docker.gpg
+    docker_apt_arch:
+      x86_64: amd64
+      aarch64: arm64
+      armv7l: armhf
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Restart docker
+      ansible.builtin.service:
+        name: docker
+        state: restarted
+
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
+  pre_tasks:
+    - name: Assert supported OS family
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family == "Debian"
+        fail_msg: "This playbook supports Debian/Ubuntu servers only."
+
+    - name: Remove conflicting Docker apt source files
+      ansible.builtin.shell: |
+        set -o pipefail
+        for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+          [ -e "$file" ] || continue
+          if grep -q 'download.docker.com/linux' "$file" && ! grep -q 'signed-by={{ docker_apt_keyring }}' "$file"; then
+            rm -f "$file"
+            echo "$file"
+          fi
+        done
+      args:
+        executable: /bin/bash
+      register: removed_conflicting_docker_sources
+      changed_when: removed_conflicting_docker_sources.stdout != ""
+
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - certbot
+          - curl
+          - fail2ban
+          - git
+          - gnupg
+          - htop
+          - jq
+          - logrotate
+          - nginx
+          - python3-certbot-nginx
+          - rsync
+          - ufw
+          - unzip
+        state: present
+        update_cache: true
+
+    - name: Set server timezone
+      ansible.builtin.command: "timedatectl set-timezone {{ timezone }}"
+      changed_when: false
+
+    - name: Create application group
+      ansible.builtin.group:
+        name: "{{ app_group }}"
+        state: present
+
+    - name: Create application user
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        group: "{{ app_group }}"
+        groups:
+          - sudo
+        append: true
+        shell: /bin/bash
+        create_home: true
+        state: present
+      ignore_errors: "{{ ansible_check_mode }}"
+
+    - name: Create Docker apt keyring directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    - name: Download Docker apt key
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/{{ ansible_distribution | lower }}/gpg
+        dest: /tmp/docker.asc
+        mode: "0644"
+
+    - name: Install Docker apt keyring
+      ansible.builtin.command: "gpg --dearmor --yes -o {{ docker_apt_keyring }} /tmp/docker.asc"
+      changed_when: false
+
+    - name: Add Docker apt repository
+      ansible.builtin.apt_repository:
+        repo: "deb [arch={{ docker_apt_arch.get(ansible_architecture, 'amd64') }} signed-by={{ docker_apt_keyring }}] https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+        filename: docker
+        state: present
+        update_cache: true
+
+    - name: Install Docker Engine and Compose plugin
+      ansible.builtin.apt:
+        name:
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-ce
+          - docker-ce-cli
+          - docker-compose-plugin
+        state: present
+
+    - name: Ensure application user is in docker group
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        groups:
+          - docker
+          - sudo
+        append: true
+
+    - name: Configure Docker daemon log rotation
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        mode: "0644"
+        content: |
+          {
+            "log-driver": "json-file",
+            "log-opts": {
+              "max-size": "{{ docker_log_max_size }}",
+              "max-file": "{{ docker_log_max_file }}"
+            }
+          }
+      notify:
+        - Restart docker
+
+    - name: Enable Docker service
+      ansible.builtin.service:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_group }}"
+        mode: "0755"
+      loop:
+        - "{{ app_dir }}"
+        - "{{ app_dir }}/backups"
+        - "{{ app_dir }}/backups/postgres"
+        - "{{ app_dir }}/env"
+        - "{{ app_dir }}/releases"
+        - "{{ app_dir }}/shared"
+        - "{{ app_dir }}/shared/cms-uploads"
+
+    - name: Create certbot webroot
+      ansible.builtin.file:
+        path: /var/www/certbot
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: "0755"
+
+    - name: Check swap file
+      ansible.builtin.stat:
+        path: "{{ swap_file }}"
+      register: swap_file_stat
+
+    - name: Create swap file
+      ansible.builtin.command: "fallocate -l {{ swap_size }} {{ swap_file }}"
+      when: not swap_file_stat.stat.exists
+      changed_when: true
+
+    - name: Set swap file permissions
+      ansible.builtin.file:
+        path: "{{ swap_file }}"
+        owner: root
+        group: root
+        mode: "0600"
+      when: not swap_file_stat.stat.exists
+
+    - name: Format swap file
+      ansible.builtin.command: "mkswap {{ swap_file }}"
+      when: not swap_file_stat.stat.exists
+      changed_when: true
+
+    - name: Enable swap file
+      ansible.builtin.command: "swapon {{ swap_file }}"
+      when: not swap_file_stat.stat.exists
+      changed_when: true
+
+    - name: Persist swap file
+      ansible.builtin.mount:
+        name: none
+        src: "{{ swap_file }}"
+        fstype: swap
+        opts: sw
+        passno: "0"
+        dump: "0"
+        state: present
+
+    - name: Persist kernel parameters for small VPS
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/90-avenir.conf
+        mode: "0644"
+        content: |
+          vm.swappiness=10
+          vm.vfs_cache_pressure=50
+          net.core.somaxconn=1024
+      register: avenir_sysctl_config
+
+    - name: Apply kernel parameters
+      ansible.builtin.command: sysctl --system
+      when: avenir_sysctl_config.changed
+      changed_when: true
+
+    - name: Install nginx site for public web app
+      ansible.builtin.template:
+        src: templates/avenir-team.ru.conf.j2
+        dest: "/etc/nginx/sites-available/{{ app_domain }}.conf"
+        mode: "0644"
+      notify:
+        - Reload nginx
+
+    - name: Enable nginx site for public web app
+      ansible.builtin.file:
+        src: "/etc/nginx/sites-available/{{ app_domain }}.conf"
+        dest: "/etc/nginx/sites-enabled/{{ app_domain }}.conf"
+        state: link
+      notify:
+        - Reload nginx
+
+    - name: Install nginx site for Strapi CMS
+      ansible.builtin.template:
+        src: templates/cms.avenir-team.ru.conf.j2
+        dest: "/etc/nginx/sites-available/{{ cms_domain }}.conf"
+        mode: "0644"
+      notify:
+        - Reload nginx
+
+    - name: Enable nginx site for Strapi CMS
+      ansible.builtin.file:
+        src: "/etc/nginx/sites-available/{{ cms_domain }}.conf"
+        dest: "/etc/nginx/sites-enabled/{{ cms_domain }}.conf"
+        state: link
+      notify:
+        - Reload nginx
+
+    - name: Disable default nginx site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify:
+        - Reload nginx
+
+    - name: Validate nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Enable nginx service
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started
+
+    - name: Allow SSH through firewall
+      ansible.builtin.command: "ufw allow {{ ssh_port }}/tcp"
+      changed_when: false
+
+    - name: Allow HTTP and HTTPS through firewall
+      ansible.builtin.command: "ufw allow {{ item }}/tcp"
+      changed_when: false
+      loop:
+        - "80"
+        - "443"
+
+    - name: Enable firewall
+      ansible.builtin.shell: |
+        set -o pipefail
+        ufw default deny incoming
+        ufw default allow outgoing
+        ufw --force enable
+      args:
+        executable: /bin/bash
+      changed_when: false
+
+    - name: Enable fail2ban service
+      ansible.builtin.service:
+        name: fail2ban
+        enabled: true
+        state: started
+
+    - name: Print next deployment steps
+      ansible.builtin.debug:
+        msg:
+          - "Server is prepared for Avenir deployment."
+          - "Application directory: {{ app_dir }}"
+          - "Copy project files or release bundle to {{ app_dir }}/releases and keep secrets outside git in {{ app_dir }}/env."
+          - "Issue TLS certificates after DNS points to this server: certbot --nginx -d {{ app_domain }} -d www.{{ app_domain }} -d {{ cms_domain }}"

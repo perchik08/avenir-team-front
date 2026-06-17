@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Блок 9 — About / team showcase
+   ========================================================================== */
+
+.block9__wrapper {
+  margin: 120px auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block9 {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background:
+    radial-gradient(90% 120% at 8% 8%, rgba(203, 181, 255, 0.2) 0%, rgba(15, 15, 16, 0) 54%),
+    linear-gradient(135deg, #202024 0%, #111113 58%, #242424 100%);
+  box-sizing: border-box;
+}
+
+.block9::before {
+  content: '';
+  position: absolute;
+  right: -180px;
+  bottom: -180px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: rgba(203, 181, 255, 0.18);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.block9__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--safe-container-max);
+  margin-inline: auto;
+  padding: 72px var(--safe-container-padding);
+  box-sizing: border-box;
+}
+
+.block9__brand {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.block9__brand-main {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.block9__brand-mark {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+}
+
+.block9__brand-mark img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.block9__brand-name {
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.block9__brand-line {
+  width: 1px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.block9__brand-text {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-main);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.block9__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: 48px;
+  align-items: center;
+  margin-top: 42px;
+}
+
+.block9__showcase {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 132px;
+  gap: 16px;
+  min-width: 0;
+}
+
+.block9-member {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 140% at 20% 100%, rgba(203, 181, 255, 0.22) 0%, rgba(36, 36, 36, 0) 58%),
+    rgba(255, 255, 255, 0.055);
+  cursor: pointer;
+  filter: grayscale(0.35) brightness(0.82);
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease,
+    transform 0.25s ease;
+}
+
+.block9-member_1 {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+
+.block9-member_2,
+.block9-member_3 {
+  grid-column: span 3;
+}
+
+.block9-member_4,
+.block9-member_5 {
+  grid-column: span 3;
+}
+
+.block9-member:hover,
+.block9-member:focus-visible,
+.block9-member_active {
+  border-color: rgba(203, 181, 255, 0.42);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
+  filter: grayscale(0) brightness(1);
+  transform: translateY(-3px);
+}
+
+.block9-member:focus-visible {
+  box-shadow: 0 0 0 3px rgba(203, 181, 255, 0.22), 0 22px 60px rgba(0, 0, 0, 0.24);
+}
+
+.block9-member__visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 80% at 35% 20%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(135deg, rgba(203, 181, 255, 0.82) 0%, rgba(102, 102, 102, 0.86) 100%);
+}
+
+.block9-member:nth-child(2n) .block9-member__visual {
+  background:
+    radial-gradient(80% 80% at 35% 20%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(135deg, rgba(190, 190, 190, 0.92) 0%, rgba(78, 78, 78, 0.9) 100%);
+}
+
+.block9-member__visual span {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(15, 15, 16, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  backdrop-filter: blur(12px);
+}
+
+.block9-member__overlay {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(15, 15, 16, 0.46);
+  color: #fff;
+  backdrop-filter: blur(14px);
+}
+
+.block9-member__name,
+.block9-member__role {
+  margin: 0;
+  font-family: var(--font-main);
+}
+
+.block9-member__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.block9-member__role {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.block9__side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.block9__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.block9__copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-main);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.block9__team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.block9-team-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.block9-team-row:hover,
+.block9-team-row:focus-visible,
+.block9-team-row_active {
+  border-color: rgba(203, 181, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(2px);
+}
+
+.block9-team-row:focus-visible {
+  outline: 2px solid rgba(203, 181, 255, 0.7);
+  outline-offset: 3px;
+}
+
+.block9-team-row__dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.block9-team-row_active .block9-team-row__dot {
+  background: #cbb5ff;
+  box-shadow: 0 0 0 5px rgba(203, 181, 255, 0.12);
+}
+
+.block9-team-row__name,
+.block9-team-row__role {
+  display: block;
+  font-family: var(--font-main);
+}
+
+.block9-team-row__name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.block9-team-row__role {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  .block9__wrapper {
+    margin-top: 96px;
+  }
+
+  .block9__inner {
+    padding-block: 60px;
+  }
+
+  .block9__brand {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .block9__brand-line {
+    width: 54px;
+    height: 1px;
+  }
+
+  .block9__content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block9__wrapper {
+    margin-top: 80px;
+  }
+
+  .block9__inner {
+    padding-block: 52px;
+  }
+
+  .block9__brand-name {
+    font-size: 24px;
+  }
+
+  .block9__brand-text {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .block9__showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 190px;
+  }
+
+  .block9-member,
+  .block9-member_1,
+  .block9-member_2,
+  .block9-member_3,
+  .block9-member_4,
+  .block9-member_5 {
+    grid-column: span 1;
+    grid-row: span 1;
+    filter: grayscale(0) brightness(1);
+    transform: none;
+  }
+
+  .block9__copy p {
+    font-size: 16px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .block9-member,
+  .block9-member:hover,
+  .block9-member_active {
+    filter: grayscale(0) brightness(1);
+    transform: none;
+  }
+
+  .block9-team-row:hover,
+  .block9-team-row_active {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .block9__wrapper {
+    margin-top: 64px;
+  }
+
+  .block9__inner {
+    padding-block: 44px;
+  }
+
+  .block9__brand-main {
+    gap: 12px;
+  }
+
+  .block9__brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .block9__showcase {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+
+  .block9-member__visual span {
+    width: 66px;
+    height: 66px;
+    font-size: 22px;
+  }
+}

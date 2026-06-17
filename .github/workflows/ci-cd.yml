@@ -1,0 +1,390 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches:
+      - main
+      - staging
+  push:
+    branches:
+      - main
+      - staging
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "20"
+  PNPM_VERSION: "10.18.0"
+  WEB_IMAGE_SUFFIX: web
+  CMS_IMAGE_SUFFIX: cms
+
+jobs:
+  checks:
+    name: PR checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build web
+        run: pnpm build:web
+
+      - name: Build CMS
+        run: pnpm build:cms
+
+      - name: Validate deployment config
+        run: pnpm check:deployment
+
+  build-cms-image:
+    name: Build CMS image
+    runs-on: ubuntu-latest
+    needs: checks
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+      image_sha: ${{ steps.image.outputs.image_sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image tags
+        id: image
+        run: |
+          set -euo pipefail
+          image="ghcr.io/$(printf '%s-%s' "${GITHUB_REPOSITORY}" "${CMS_IMAGE_SUFFIX}" | tr '[:upper:]' '[:lower:]')"
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "image_sha=${image}:sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push CMS image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/cms/Dockerfile
+          push: true
+          provenance: false
+          tags: |
+            ${{ steps.image.outputs.image }}:sha-${{ github.sha }}
+            ${{ steps.image.outputs.image }}:${{ github.ref_name }}
+          cache-from: type=gha,scope=cms
+          cache-to: type=gha,mode=max,scope=cms
+
+  build-web-image:
+    name: Build web image
+    runs-on: ubuntu-latest
+    needs: checks
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main')
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+      image_sha: ${{ steps.image.outputs.image_sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image tags
+        id: image
+        run: |
+          set -euo pipefail
+          image="ghcr.io/$(printf '%s-%s' "${GITHUB_REPOSITORY}" "${WEB_IMAGE_SUFFIX}" | tr '[:upper:]' '[:lower:]')"
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "image_sha=${image}:sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          provenance: false
+          build-args: |
+            S3_PUBLIC_URL=${{ vars.WEB_BUILD_S3_PUBLIC_URL }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.WEB_BUILD_SITE_URL }}
+            NEXT_PUBLIC_SMART_CAPTCHA_SITEKEY=${{ vars.WEB_BUILD_SMART_CAPTCHA_SITEKEY }}
+          tags: |
+            ${{ steps.image.outputs.image }}:sha-${{ github.sha }}
+            ${{ steps.image.outputs.image }}:${{ github.ref_name }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deploy-web-staging:
+    name: Deploy web to staging
+    runs-on: ubuntu-latest
+    needs:
+      - checks
+      - build-web-image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    environment:
+      name: staging
+    steps:
+      - name: Deploy web over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          WEB_IMAGE: ${{ needs.build-web-image.outputs.image_sha }}
+          DEPLOY_REF: ${{ github.ref_name }}
+          DEPLOY_PATH: ${{ vars.WEB_DEPLOY_PATH }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PAT: ${{ secrets.WEB_GHCR_PAT }}
+        with:
+          host: ${{ secrets.WEB_SSH_HOST }}
+          username: ${{ secrets.WEB_SSH_USER }}
+          port: ${{ secrets.WEB_SSH_PORT }}
+          key: ${{ secrets.WEB_SSH_PRIVATE_KEY }}
+          script_stop: true
+          envs: WEB_IMAGE,DEPLOY_REF,DEPLOY_PATH,GHCR_USER,GHCR_PAT
+          script: |
+            set -euo pipefail
+            : "${WEB_IMAGE:?WEB_IMAGE is required}"
+            : "${DEPLOY_REF:?DEPLOY_REF is required}"
+            : "${DEPLOY_PATH:?Set WEB_DEPLOY_PATH in the staging GitHub environment variables}"
+
+            cd "$DEPLOY_PATH"
+            git fetch --prune origin
+            git checkout "$DEPLOY_REF"
+            git pull --ff-only origin "$DEPLOY_REF"
+
+            if [ -n "${GHCR_PAT:-}" ]; then
+              echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            fi
+
+            docker pull "$WEB_IMAGE"
+            AVENIR_WEB_IMAGE="$WEB_IMAGE" docker compose --env-file apps/web/.env.production -f compose.production.yml up -d --no-build --no-deps web
+            healthy=false
+            for attempt in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$healthy" != "true" ]; then
+              docker compose --env-file apps/web/.env.production -f compose.production.yml logs --tail=120 web
+              exit 1
+            fi
+            docker image prune -f
+
+  deploy-cms-staging:
+    name: Deploy CMS to staging
+    runs-on: ubuntu-latest
+    needs:
+      - checks
+      - build-cms-image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    environment:
+      name: staging
+    steps:
+      - name: Deploy CMS over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          CMS_IMAGE: ${{ needs.build-cms-image.outputs.image_sha }}
+          DEPLOY_REF: ${{ github.ref_name }}
+          DEPLOY_PATH: ${{ vars.CMS_DEPLOY_PATH }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PAT: ${{ secrets.CMS_GHCR_PAT }}
+        with:
+          host: ${{ secrets.CMS_SSH_HOST }}
+          username: ${{ secrets.CMS_SSH_USER }}
+          port: ${{ secrets.CMS_SSH_PORT }}
+          key: ${{ secrets.CMS_SSH_PRIVATE_KEY }}
+          script_stop: true
+          envs: CMS_IMAGE,DEPLOY_REF,DEPLOY_PATH,GHCR_USER,GHCR_PAT
+          script: |
+            set -euo pipefail
+            : "${CMS_IMAGE:?CMS_IMAGE is required}"
+            : "${DEPLOY_REF:?DEPLOY_REF is required}"
+            : "${DEPLOY_PATH:?Set CMS_DEPLOY_PATH in the staging GitHub environment variables}"
+
+            cd "$DEPLOY_PATH"
+            git fetch --prune origin
+            git checkout "$DEPLOY_REF"
+            git pull --ff-only origin "$DEPLOY_REF"
+
+            if [ -n "${GHCR_PAT:-}" ]; then
+              echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            fi
+
+            docker pull "$CMS_IMAGE"
+            docker compose --env-file apps/cms/.env.production -f compose.production.yml ps --status running --services postgres | grep -qx postgres
+            docker compose --env-file apps/cms/.env.production -f compose.production.yml exec -T postgres sh -lc 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+            AVENIR_CMS_IMAGE="$CMS_IMAGE" docker compose --env-file apps/cms/.env.production -f compose.production.yml up -d --no-build --no-deps cms
+            healthy=false
+            for attempt in $(seq 1 60); do
+              if curl -fsS http://127.0.0.1:1337/_health >/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$healthy" != "true" ]; then
+              docker compose --env-file apps/cms/.env.production -f compose.production.yml logs --tail=160 cms
+              exit 1
+            fi
+            docker image prune -f
+
+  deploy-web-production:
+    name: Deploy web to production
+    runs-on: ubuntu-latest
+    needs:
+      - checks
+      - build-web-image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://avenir-team.ru
+    steps:
+      - name: Deploy web over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          WEB_IMAGE: ${{ needs.build-web-image.outputs.image_sha }}
+          DEPLOY_REF: ${{ github.ref_name }}
+          DEPLOY_PATH: ${{ vars.WEB_DEPLOY_PATH }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PAT: ${{ secrets.WEB_GHCR_PAT }}
+        with:
+          host: ${{ secrets.WEB_SSH_HOST }}
+          username: ${{ secrets.WEB_SSH_USER }}
+          port: ${{ secrets.WEB_SSH_PORT }}
+          key: ${{ secrets.WEB_SSH_PRIVATE_KEY }}
+          script_stop: true
+          envs: WEB_IMAGE,DEPLOY_REF,DEPLOY_PATH,GHCR_USER,GHCR_PAT
+          script: |
+            set -euo pipefail
+            : "${WEB_IMAGE:?WEB_IMAGE is required}"
+            : "${DEPLOY_REF:?DEPLOY_REF is required}"
+            : "${DEPLOY_PATH:?Set WEB_DEPLOY_PATH in the production GitHub environment variables}"
+
+            cd "$DEPLOY_PATH"
+            git fetch --prune origin
+            git checkout "$DEPLOY_REF"
+            git pull --ff-only origin "$DEPLOY_REF"
+
+            if [ -n "${GHCR_PAT:-}" ]; then
+              echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            fi
+
+            docker pull "$WEB_IMAGE"
+            AVENIR_WEB_IMAGE="$WEB_IMAGE" docker compose --env-file apps/web/.env.production -f compose.production.yml up -d --no-build --no-deps web
+            healthy=false
+            for attempt in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$healthy" != "true" ]; then
+              docker compose --env-file apps/web/.env.production -f compose.production.yml logs --tail=120 web
+              exit 1
+            fi
+            docker image prune -f
+
+  deploy-cms-production:
+    name: Deploy CMS to production
+    runs-on: ubuntu-latest
+    needs:
+      - checks
+      - build-cms-image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://cms.avenir-team.ru
+    steps:
+      - name: Deploy CMS over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          CMS_IMAGE: ${{ needs.build-cms-image.outputs.image_sha }}
+          DEPLOY_REF: ${{ github.ref_name }}
+          DEPLOY_PATH: ${{ vars.CMS_DEPLOY_PATH }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PAT: ${{ secrets.CMS_GHCR_PAT }}
+        with:
+          host: ${{ secrets.CMS_SSH_HOST }}
+          username: ${{ secrets.CMS_SSH_USER }}
+          port: ${{ secrets.CMS_SSH_PORT }}
+          key: ${{ secrets.CMS_SSH_PRIVATE_KEY }}
+          script_stop: true
+          envs: CMS_IMAGE,DEPLOY_REF,DEPLOY_PATH,GHCR_USER,GHCR_PAT
+          script: |
+            set -euo pipefail
+            : "${CMS_IMAGE:?CMS_IMAGE is required}"
+            : "${DEPLOY_REF:?DEPLOY_REF is required}"
+            : "${DEPLOY_PATH:?Set CMS_DEPLOY_PATH in the production GitHub environment variables}"
+
+            cd "$DEPLOY_PATH"
+            git fetch --prune origin
+            git checkout "$DEPLOY_REF"
+            git pull --ff-only origin "$DEPLOY_REF"
+
+            if [ -n "${GHCR_PAT:-}" ]; then
+              echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            fi
+
+            docker pull "$CMS_IMAGE"
+            docker compose --env-file apps/cms/.env.production -f compose.production.yml ps --status running --services postgres | grep -qx postgres
+            docker compose --env-file apps/cms/.env.production -f compose.production.yml exec -T postgres sh -lc 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+            AVENIR_CMS_IMAGE="$CMS_IMAGE" docker compose --env-file apps/cms/.env.production -f compose.production.yml up -d --no-build --no-deps cms
+            healthy=false
+            for attempt in $(seq 1 60); do
+              if curl -fsS http://127.0.0.1:1337/_health >/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$healthy" != "true" ]; then
+              docker compose --env-file apps/cms/.env.production -f compose.production.yml logs --tail=160 cms
+              exit 1
+            fi
+            docker image prune -f

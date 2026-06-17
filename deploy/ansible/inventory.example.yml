@@ -1,0 +1,8 @@
+all:
+  hosts:
+    avenir-production:
+      ansible_host: 203.0.113.10
+      ansible_user: root
+      ansible_port: 22
+      app_domain: avenir-team.ru
+      cms_domain: cms.avenir-team.ru

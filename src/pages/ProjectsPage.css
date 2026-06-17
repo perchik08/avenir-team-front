@@ -1,0 +1,124 @@
+/* ===================================================================
+   Страница «Все проекты» — стилистика сайта + декоративные элементы
+   =================================================================== */
+
+.page-projects {
+  min-height: 100vh;
+  background: var(--page-bg, #fff);
+  position: relative;
+  overflow: hidden;
+  padding-left: var(--page-padding-x);
+  padding-right: var(--page-padding-x);
+  box-sizing: border-box;
+}
+
+.block7_page {
+  margin-top: 0;
+  padding-top: 120px;
+  padding-left: 0;
+  padding-right: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.block7__header_page {
+  margin-bottom: 8px;
+}
+
+.block7__btn_secondary {
+  background: transparent;
+  color: #333;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.block7__btn_secondary:hover {
+  border-color: rgba(129, 88, 255, 0.5);
+  color: #8158FF;
+  filter: none;
+}
+
+/* =====================================================
+   Карточки по бокам страницы (слева и справа)
+   ===================================================== */
+
+.page-projects__side-cards {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.page-projects__side-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  max-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.page-projects__side-card_left {
+  left: -80px;
+}
+
+.page-projects__side-card_right {
+  right: -80px;
+}
+
+.page-projects__side-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* =====================================================
+   Адаптив
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .block7_page {
+    padding-top: 96px;
+  }
+
+  .page-projects__side-card {
+    width: 220px;
+    max-height: 330px;
+  }
+
+  .page-projects__side-card_left {
+    left: -100px;
+  }
+
+  .page-projects__side-card_right {
+    right: -100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block7_page {
+    padding-top: 80px;
+  }
+
+  .page-projects__side-card {
+    width: 160px;
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block7_page {
+    padding-top: 64px;
+  }
+
+  .page-projects__side-cards {
+    display: none;
+  }
+}

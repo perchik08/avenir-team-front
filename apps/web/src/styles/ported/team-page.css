@@ -1,0 +1,368 @@
+/* Страница «Команда» — стилистика сайта + декоративные элементы */
+
+.page-team {
+  min-height: 100vh;
+  background: var(--color-white, #fff);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Хиро-блок: общее фото сверху + текст */
+.page-team__hero {
+  padding-top: 120px;
+  padding-bottom: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.page-team__hero-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x) 48px;
+  box-sizing: border-box;
+}
+
+.page-team__hero-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2d2a35 0%, #1f1d24 40%, #1a1a1a 100%);
+  margin-top: 32px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.page-team__hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-team__hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.page-team__hero-text {
+  width: 100%;
+  margin: 16px 0 0;
+  color: #333;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.page-team__section {
+  margin-top: 0;
+  padding-top: 24px;
+  padding-bottom: 120px;
+  position: relative;
+  z-index: 2;
+}
+
+.page-team__inner {
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.page-team__title {
+  margin: 0;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: var(--type-section-title);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: -1px;
+}
+
+.page-team__btn {
+  display: flex;
+  padding: 18.953px 47.382px;
+  justify-content: center;
+  align-items: center;
+  gap: 11.845px;
+  border-radius: 49.751px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 18.953px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.page-team__btn:hover {
+  filter: brightness(1.05);
+}
+
+.page-team__btn_secondary {
+  background: transparent;
+  color: #333;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.page-team__btn_secondary:hover {
+  border-color: rgba(129, 88, 255, 0.5);
+  color: #8158FF;
+  filter: none;
+}
+
+.page-team__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.page-team__item {
+  margin: 0;
+}
+
+/* Плавающие декоративные элементы */
+.page-team__floats {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.page-team__float {
+  position: absolute;
+  border-radius: 20px;
+  opacity: 0.28;
+  overflow: visible;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-team__float-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+.page-team__float_1 {
+  max-width: 260px;
+  max-height: 260px;
+  top: 8%;
+  left: -60px;
+  animation: team-float-1 22s ease-in-out infinite;
+}
+
+.page-team__float_2 {
+  max-width: 220px;
+  max-height: 220px;
+  top: 15%;
+  right: -40px;
+  animation: team-float-2 18s ease-in-out infinite;
+}
+
+.page-team__float_3 {
+  max-width: 240px;
+  max-height: 240px;
+  top: 35%;
+  left: -50px;
+  animation: team-float-3 25s ease-in-out infinite;
+}
+
+.page-team__float_4 {
+  max-width: 200px;
+  max-height: 200px;
+  top: 50%;
+  right: -30px;
+  animation: team-float-4 20s ease-in-out infinite;
+}
+
+.page-team__float_5 {
+  max-width: 230px;
+  max-height: 230px;
+  top: 68%;
+  left: -45px;
+  animation: team-float-5 23s ease-in-out infinite;
+}
+
+.page-team__float_6 {
+  max-width: 250px;
+  max-height: 250px;
+  top: 82%;
+  right: -55px;
+  animation: team-float-6 19s ease-in-out infinite;
+}
+
+@keyframes team-float-1 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(30px, 20px) rotate(4deg); }
+  50%  { transform: translate(15px, 40px) rotate(-3deg); }
+  75%  { transform: translate(-10px, 15px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes team-float-2 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-25px, 30px) rotate(-5deg); }
+  50%  { transform: translate(-40px, 10px) rotate(3deg); }
+  75%  { transform: translate(-15px, -20px) rotate(-2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes team-float-3 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  33%  { transform: translate(35px, -25px) rotate(6deg); }
+  66%  { transform: translate(20px, 30px) rotate(-4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes team-float-4 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  20%  { transform: translate(-20px, -15px) rotate(-3deg); }
+  50%  { transform: translate(-35px, 20px) rotate(5deg); }
+  80%  { transform: translate(-10px, 35px) rotate(-2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes team-float-5 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  30%  { transform: translate(25px, -30px) rotate(-5deg); }
+  60%  { transform: translate(40px, 10px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes team-float-6 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-30px, -20px) rotate(4deg); }
+  50%  { transform: translate(-15px, 25px) rotate(-6deg); }
+  75%  { transform: translate(-40px, 10px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .page-team__hero {
+    padding-top: 96px;
+  }
+
+  .page-team__section {
+    padding-bottom: 96px;
+  }
+
+  .page-team__title {
+    font-size: var(--type-section-title);
+  }
+
+  .page-team__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-team__float {
+    opacity: 0.22;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-team__hero {
+    padding-top: 80px;
+  }
+
+  .page-team__hero-inner {
+    padding: 0 var(--page-padding-x) 40px;
+  }
+
+  .page-team__hero-photo {
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .page-team__hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-team__hero-text {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .page-team__section {
+    padding-top: 16px;
+    padding-bottom: 80px;
+  }
+
+  .page-team__title {
+    font-size: var(--type-section-title-compact);
+  }
+
+  .page-team__list {
+    gap: 20px;
+  }
+
+  .page-team__float {
+    opacity: 0.18;
+    max-width: 140px !important;
+    max-height: 140px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-team__list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-team__hero {
+    padding-top: 64px;
+  }
+
+  .page-team__hero-inner {
+    padding: 0 var(--page-padding-x) 32px;
+  }
+
+  .page-team__section {
+    padding-bottom: 64px;
+  }
+
+  .page-team__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-team__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+
+  .page-team__btn {
+    padding: 14px 32px;
+    font-size: 15px;
+  }
+
+  .page-team__floats {
+    display: none;
+  }
+}

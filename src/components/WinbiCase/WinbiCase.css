@@ -1,0 +1,407 @@
+/* ==========================================================================
+   WinbiCase — по макету Figma Frame1321315659
+   ========================================================================== */
+
+.winbi-case {
+  min-height: 100vh;
+  padding: 120px 24px 80px;
+}
+
+.winbi-case__back {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 24px;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #666;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.winbi-case__back:hover {
+  color: #8158FF;
+}
+
+/* Container - Figma vectorParent */
+.winbi-case__vector-parent {
+  position: relative;
+  width: 100%;
+  min-height: 1080px;
+  max-width: 1968px;
+  margin: 0 auto;
+  background-color: #252525;
+  border-radius: 24px;
+  overflow: hidden;
+  font-family: var(--font-main);
+  color: #fff;
+}
+
+/* Left column content - 63px from left */
+/* Title - не заходит под фото (иконка от left: 570px) */
+.winbi-case__title {
+  position: absolute;
+  top: 49px;
+  left: 63px;
+  margin: 0;
+  max-width: 480px;
+  font-size: 96px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #fff;
+  overflow-wrap: break-word;
+}
+
+/* Paragraph - краткое описание */
+.winbi-case__paragraph {
+  position: absolute;
+  top: 189px;
+  left: 63px;
+  margin: 0;
+  width: 573px;
+  max-width: calc(100% - 126px);
+  font-size: 36px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Section header - Задача, Цель */
+.winbi-case__div {
+  position: absolute;
+  left: 63px;
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  line-height: 100%;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.winbi-case__div_task {
+  top: 292px;
+}
+
+.winbi-case__div_goal {
+  top: 487px;
+}
+
+/* Task text */
+.winbi-case__task-text {
+  position: absolute;
+  top: 339px;
+  left: 63px;
+  margin: 0;
+  width: 564px;
+  max-width: calc(100% - 126px);
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 100%;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Goal text */
+.winbi-case__goal-text {
+  position: absolute;
+  top: 534px;
+  left: 63px;
+  margin: 0;
+  width: 443px;
+  max-width: calc(100% - 126px);
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 100%;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Two fon_card images - left 166px from edge, side by side, чуть шире */
+.winbi-case__frame-child {
+  position: absolute;
+  top: 679px;
+  left: 166px;
+  width: 368px;
+  height: 516px;
+  object-fit: contain;
+  opacity: 0.3;
+}
+
+.winbi-case__frame-item {
+  position: absolute;
+  top: 679px;
+  left: 534px;
+  width: 368px;
+  height: 516px;
+  object-fit: contain;
+  opacity: 0.3;
+}
+
+/* Result block - не заходит под картинку (иконка от left: 570px) */
+.winbi-case__parent {
+  position: absolute;
+  top: 855px;
+  left: 63px;
+  width: 563px;
+  max-width: min(563px, calc(100% - 126px), 507px);
+  height: 157px;
+  border-radius: 24px;
+  background: radial-gradient(126.61% 120.34% at 35.61% 103.5%, #cbb5ff, #666),
+    linear-gradient(#bababa, #bababa);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 27px 29px;
+  box-sizing: border-box;
+}
+
+.winbi-case__parent-div {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  line-height: 100%;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.winbi-case__mvp {
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 100%;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+  width: 443px;
+  max-width: 100%;
+}
+
+/* Main right image - overlaps left block by 66px */
+.winbi-case__icon-wrap {
+  position: absolute;
+  top: 70px;
+  left: 570px;
+  right: 24px;
+  bottom: 24px;
+  min-height: 1010px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.winbi-case__icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 32px 32px 32px 0;
+}
+
+/* Overlay скрыт — наслаивался на текст */
+.winbi-case__overlay {
+  display: none;
+}
+
+/* Mobile mockup - right side */
+.winbi-case__mobile-mockup {
+  position: absolute;
+  top: 292px;
+  right: 20px;
+  width: 460px;
+  height: 996px;
+  max-height: 65vh;
+  object-fit: cover;
+  border-radius: 26px;
+  box-shadow: 0px 100px 250px rgba(0, 0, 0, 0.14),
+    0px 41.78px 179.23px rgba(0, 0, 0, 0.1),
+    0px 22.34px 95.82px rgba(0, 0, 0, 0.08),
+    0px 12.52px 53.72px rgba(0, 0, 0, 0.07),
+    0px 6.65px 28.53px rgba(0, 0, 0, 0.06),
+    0px 2.77px 11.87px rgba(0, 0, 0, 0.04);
+}
+
+/* Decorative blur */
+.winbi-case__frame-inner {
+  position: absolute;
+  top: 790px;
+  right: -100px;
+  filter: blur(210px);
+  border-radius: 50%;
+  background-color: #494949;
+  width: 674px;
+  height: 390px;
+  pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1400px) {
+  .winbi-case__vector-parent {
+    min-height: 900px;
+  }
+
+  .winbi-case__title {
+    font-size: 64px;
+  }
+
+  .winbi-case__paragraph {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .winbi-case__icon-wrap {
+    left: 480px;
+  }
+
+  .winbi-case__title {
+    max-width: 380px;
+  }
+
+  .winbi-case__parent {
+    max-width: min(563px, 393px);
+  }
+
+  .winbi-case__paragraph,
+  .winbi-case__task-text,
+  .winbi-case__goal-text {
+    max-width: min(573px, 393px);
+  }
+
+  .winbi-case__mobile-mockup {
+    width: 320px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .winbi-case__vector-parent {
+    min-height: auto;
+    padding-bottom: 600px;
+  }
+
+  .winbi-case__title {
+    position: static;
+    padding: 40px 24px 0;
+    font-size: 56px;
+  }
+
+  .winbi-case__paragraph {
+    position: static;
+    padding: 16px 24px;
+    width: auto;
+    max-width: none;
+    font-size: 24px;
+  }
+
+  .winbi-case__div {
+    position: static;
+    padding: 24px 24px 0;
+  }
+
+  .winbi-case__task-text,
+  .winbi-case__goal-text {
+    position: static;
+    padding: 8px 24px;
+    width: auto;
+    max-width: none;
+  }
+
+  .winbi-case__frame-child,
+  .winbi-case__frame-item {
+    display: none;
+  }
+
+  .winbi-case__parent {
+    position: static;
+    margin: 24px;
+    width: auto;
+    max-width: none;
+  }
+
+  .winbi-case__icon-wrap {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 48px);
+    margin: 24px;
+    min-height: 320px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .winbi-case__icon {
+    border-radius: 24px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .winbi-case__mobile-mockup {
+    display: none;
+  }
+
+  .winbi-case__frame-inner {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .winbi-case {
+    padding-top: 96px;
+  }
+
+  .winbi-case__title {
+    font-size: 40px;
+  }
+
+  .winbi-case__paragraph {
+    font-size: 20px;
+  }
+
+  .winbi-case__div {
+    font-size: 24px;
+  }
+
+  .winbi-case__task-text,
+  .winbi-case__goal-text {
+    font-size: 20px;
+  }
+
+  .winbi-case__parent-div {
+    font-size: 24px;
+  }
+
+  .winbi-case__mvp {
+    font-size: 20px;
+  }
+
+  .winbi-case__icon-wrap {
+    width: calc(100% - 40px);
+    margin: 20px;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .winbi-case__icon-wrap {
+    width: calc(100% - 32px);
+    margin: 16px;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 425px) {
+  .winbi-case__icon-wrap {
+    width: calc(100% - 24px);
+    margin: 12px;
+    min-height: 200px;
+  }
+}

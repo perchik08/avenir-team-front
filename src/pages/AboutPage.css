@@ -1,0 +1,534 @@
+/* Страница «О компании» — роудмап слева направо, миссия, ценности */
+
+.page-about {
+  min-height: 100vh;
+  background: var(--color-white, #fff);
+  padding-bottom: 120px;
+}
+
+.page-about__inner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  box-sizing: border-box;
+}
+
+/* Hero */
+.page-about__hero {
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+.page-about__hero-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  box-sizing: border-box;
+}
+
+.page-about__title {
+  margin: 0 0 24px;
+  color: #000;
+  font-family: var(--font-main);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.5px;
+}
+
+.page-about__lead {
+  margin: 0 0 32px;
+  max-width: 720px;
+  color: #333;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.page-about__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 40px;
+  border-radius: 42px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.page-about__btn:hover {
+  filter: brightness(1.08);
+}
+
+.page-about__btn_secondary {
+  background: transparent;
+  color: #333;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.page-about__btn_secondary:hover {
+  border-color: rgba(129, 88, 255, 0.5);
+  color: #8158FF;
+  filter: none;
+}
+
+/* Секции — общий заголовок */
+.page-about__section-title {
+  margin: 0 0 40px;
+  color: #000;
+  font-family: var(--font-main);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Роудмап: линия слева направо */
+.page-about__roadmap {
+  padding: 64px 0 80px;
+  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  border-radius: 32px;
+  margin: 0 24px 48px;
+  overflow: hidden;
+}
+
+.page-about__roadmap .page-about__inner {
+  padding: 0 32px;
+}
+
+.page-about__timeline-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* Горизонтальная линия времени */
+.page-about__timeline-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(129, 88, 255, 0.2) 0%, rgba(129, 88, 255, 0.6) 50%, rgba(203, 181, 255, 0.9) 100%);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+.page-about__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.page-about__timeline-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 220px;
+  min-width: 0;
+}
+
+.page-about__timeline-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #8158FF 107.96%);
+  box-shadow: 0 0 0 6px rgba(129, 88, 255, 0.2);
+  flex-shrink: 0;
+  margin-bottom: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-about__timeline-item:hover .page-about__timeline-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 8px rgba(129, 88, 255, 0.3);
+}
+
+.page-about__timeline-card {
+  text-align: center;
+  padding: 20px 12px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.page-about__timeline-item:hover .page-about__timeline-card {
+  box-shadow: 0 8px 32px rgba(129, 88, 255, 0.12);
+  border-color: rgba(129, 88, 255, 0.2);
+}
+
+.page-about__timeline-year {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: linear-gradient(229deg, rgba(203, 181, 255, 0.4) 5.88%, rgba(129, 88, 255, 0.3) 107.96%);
+  color: #5a3d9e;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.page-about__timeline-title {
+  margin: 0 0 8px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.page-about__timeline-desc {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Миссия */
+.page-about__mission {
+  padding: 48px 0 64px;
+}
+
+.page-about__mission-text {
+  margin: 0;
+  max-width: 800px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #333;
+}
+
+/* Цифры */
+.page-about__stats {
+  padding: 48px 0 64px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2a35 50%, #1f1d24 100%);
+  border-radius: 32px;
+  margin: 0 24px 48px;
+}
+
+.page-about__stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.page-about__stats-item {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.page-about__stats-value {
+  display: block;
+  color: #CBB5FF;
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+.page-about__stats-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.page-about__stats .page-about__section-title {
+  color: #fff;
+  margin-bottom: 32px;
+}
+
+/* Ценности */
+.page-about__values {
+  padding: 48px 0 64px;
+}
+
+.page-about__values-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.page-about__values-item {
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: #f8f7fc;
+  border: 1px solid rgba(129, 88, 255, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-about__values-item:hover {
+  border-color: rgba(129, 88, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(129, 88, 255, 0.08);
+}
+
+.page-about__values-title {
+  margin: 0 0 8px;
+  color: #8158FF;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page-about__values-text {
+  margin: 0;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Услуги */
+.page-about__services {
+  padding: 48px 0 64px;
+}
+
+.page-about__services-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 48px;
+  max-width: 700px;
+}
+
+.page-about__services-list li {
+  position: relative;
+  padding-left: 24px;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.page-about__services-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #8158FF 107.96%);
+}
+
+/* CTA */
+.page-about__cta {
+  padding: 64px 0 0;
+  text-align: center;
+}
+
+.page-about__cta-text {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+}
+
+.page-about__cta .page-about__btn {
+  margin-bottom: 16px;
+}
+
+.page-about__cta-mail {
+  display: inline-block;
+  color: #8158FF;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.page-about__cta-mail:hover {
+  text-decoration: underline;
+}
+
+/* Адаптив */
+@media (max-width: 1200px) {
+  .page-about__timeline-item {
+    max-width: 180px;
+  }
+
+  .page-about__timeline-desc {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .page-about__hero {
+    padding-top: 96px;
+  }
+
+  .page-about__roadmap {
+    margin: 0 16px 40px;
+    padding: 48px 0 64px;
+  }
+
+  /* Роудмап на планшете — горизонтальный скролл */
+  .page-about__timeline-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-bottom: 16px;
+    margin: 0 -32px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .page-about__timeline {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 24px;
+    min-width: min-content;
+  }
+
+  .page-about__timeline-item {
+    flex: 0 0 200px;
+    max-width: 200px;
+    align-items: flex-start;
+  }
+
+  .page-about__timeline-line {
+    display: none;
+  }
+
+  .page-about__timeline-dot {
+    margin-bottom: 16px;
+  }
+
+  .page-about__timeline-card {
+    text-align: left;
+  }
+
+  .page-about__stats-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-about__values-list {
+    grid-template-columns: 1fr;
+  }
+
+  .page-about__services-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-about {
+    padding-bottom: 80px;
+  }
+
+  .page-about__hero {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+
+  .page-about__lead {
+    font-size: 18px;
+  }
+
+  .page-about__roadmap {
+    margin: 0 12px 32px;
+    padding: 40px 0 48px;
+    border-radius: 24px;
+  }
+
+  .page-about__roadmap .page-about__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-about__timeline-wrap {
+    margin: 0 -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .page-about__timeline-item {
+    flex: 0 0 260px;
+    max-width: 260px;
+  }
+
+  .page-about__section-title {
+    margin-bottom: 28px;
+  }
+
+  .page-about__mission-text {
+    font-size: 18px;
+  }
+
+  .page-about__stats {
+    margin: 0 12px 32px;
+    padding: 40px 0 48px;
+    border-radius: 24px;
+  }
+
+  .page-about__stats-list {
+    gap: 16px;
+  }
+
+  .page-about__stats-item {
+    padding: 24px 16px;
+  }
+
+  .page-about__values-item {
+    padding: 22px 20px;
+  }
+
+  .page-about__cta {
+    padding-top: 48px;
+  }
+
+  .page-about__cta-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-about__hero-inner,
+  .page-about__inner {
+    padding: 0 var(--page-padding-x);
+  }
+
+  .page-about__title {
+    font-size: clamp(32px, 8vw, 40px);
+  }
+
+  .page-about__roadmap {
+    margin: 0 0 24px;
+    border-radius: 20px;
+  }
+
+  .page-about__stats {
+    margin: 0 0 24px;
+    border-radius: 20px;
+    padding: 32px 0 40px;
+  }
+
+  .page-about__stats-list {
+    grid-template-columns: 1fr;
+  }
+
+  .page-about__btn {
+    padding: 14px 32px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Hero — 1-й блок (чистая заготовка, собираем с нуля)
+   ========================================================================== */
+
+.hero {
+  padding: 32px var(--page-padding-x) var(--page-padding-x);
+  overflow: visible;
+  /* Небольшой запас сверху, чтобы скругление 32px не обрезалось */
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  min-height: 719px;
+  margin: 0 auto;
+  border-radius: 32px;
+  overflow: hidden;
+  background: radial-gradient(85.71% 50.84% at 50% 54.31%, #CBB5FF 0%, #666 100%), #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Группы — размер и позиция задаются через style из GROUP_COORDS */
+.hero__group {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Без искажения: сохраняем пропорции картинки (левая верхняя и остальные) */
+.hero__group-img,
+.hero__group-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: var(--group-object-position, center);
+}
+
+.hero__group--tr .hero__group-img { --group-object-position: top right; }
+.hero__group--br .hero__group-img { --group-object-position: bottom right; }
+.hero__group--bl .hero__group-img { --group-object-position: bottom left; }
+.hero__group--tl .hero__group-img { --group-object-position: top left; }
+
+/* Дуги _(12) (Colorized) — размер/позиция/поворот из COLORIZED_COORDS */
+.hero__colorized {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero__colorized-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: hero-spin 20s linear infinite;
+  transform-origin: center center;
+  object-fit: contain;
+  opacity: 0.78;
+}
+
+@keyframes hero-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== Центральный блок с текстом ========== */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+/* Обёртка: inline-flex, column, gap 33px */
+.hero__frame-5595 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 33px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Frame 1321315594 — колонка (tagline + title) */
+.hero__frame-5594 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero__tagline {
+  align-self: stretch;
+  margin: 0;
+  color: #D7D7D7;
+  font-family: var(--font-main);
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  text-transform: uppercase;
+}
+
+.hero__tagline-cursor {
+  animation: hero-cursor-blink 0.8s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes hero-cursor-blink {
+  50% { opacity: 0; }
+}
+
+.hero__title {
+  width: 611px;
+  max-width: 100%;
+  margin: 0;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Frame 1321315590 — обёртка кнопки */
+.hero__frame-5590 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Frame 1321315575 — кнопка */
+.hero__frame-5575 {
+  display: inline-flex;
+  padding: 18.953px 47.382px;
+  justify-content: center;
+  align-items: center;
+  gap: 11.845px;
+  border-radius: 49.751px;
+  background: #242424;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 18.953px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.hero__frame-5575:hover {
+  background: #333;
+}
+
+.hero__frame {
+  box-sizing: border-box;
+}
+
+/* ========== Адаптив ========== */
+
+/* 1024px — скрыть дуги, чуть уменьшить высоту блока */
+@media (max-width: 1024px) {
+  .hero__colorized {
+    display: none;
+  }
+  .hero__inner {
+    min-height: 600px;
+    height: auto;
+    padding: 48px 40px;
+  }
+  .hero__title {
+    font-size: clamp(48px, 6.5vw, 80px);
+  }
+}
+
+/* 768px — скрыть все фото/графику, оставить только текст и фон */
+@media (max-width: 768px) {
+  .hero__group,
+  .hero__colorized {
+    display: none;
+  }
+  .hero {
+    padding: 16px;
+    padding-top: 24px;
+  }
+  .hero__inner {
+    min-height: 480px;
+    height: auto;
+    padding: 40px 24px;
+    border-radius: 24px;
+  }
+  .hero__frame-5595 {
+    gap: 24px;
+  }
+  .hero__tagline {
+    font-size: 16px;
+  }
+  .hero__title {
+    font-size: clamp(28px, 7vw, 48px);
+    letter-spacing: 0;
+  }
+  .hero__frame-5575 {
+    padding: 16px 36px;
+    font-size: 16px;
+    border-radius: 42px;
+    letter-spacing: 0;
+  }
+}
+
+/* 480px — компактный мобильный */
+@media (max-width: 480px) {
+  .hero {
+    padding: 12px;
+    padding-top: 20px;
+  }
+  .hero__inner {
+    min-height: 420px;
+    padding: 32px 20px;
+    border-radius: 20px;
+  }
+  .hero__frame-5595 {
+    gap: 20px;
+  }
+  .hero__tagline {
+    font-size: 14px;
+  }
+  .hero__title {
+    font-size: clamp(24px, 6.5vw, 36px);
+    letter-spacing: 0;
+  }
+  .hero__frame-5575 {
+    padding: 14px 28px;
+    font-size: 15px;
+    border-radius: 38px;
+  }
+}
+
+/* 425px и меньше — текст и кнопка не съезжают, без горизонтального скролла */
+@media (max-width: 425px) {
+  .hero {
+    padding: 10px;
+    padding-top: 18px;
+    overflow-x: hidden;
+  }
+  .hero__inner {
+    min-height: 380px;
+    padding: 28px 16px;
+    border-radius: 18px;
+    overflow-x: hidden;
+  }
+  .hero__content {
+    padding: 0 4px;
+    min-width: 0;
+  }
+  .hero__frame-5595 {
+    width: 100%;
+    min-width: 0;
+    gap: 18px;
+  }
+  .hero__frame-5594 {
+    min-width: 0;
+    width: 100%;
+  }
+  .hero__tagline {
+    font-size: 13px;
+  }
+  .hero__title {
+    font-size: clamp(20px, 5.5vw, 28px);
+    letter-spacing: 0;
+  }
+  .hero__frame-5590 {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .hero__frame-5575 {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 32px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 360px — очень маленький экран */
+@media (max-width: 360px) {
+  .hero {
+    padding: 8px;
+    padding-top: 14px;
+    overflow-x: hidden;
+  }
+  .hero__inner {
+    min-height: 360px;
+    padding: 22px 12px;
+    border-radius: 14px;
+    overflow-x: hidden;
+  }
+  .hero__content {
+    padding: 0 2px;
+  }
+  .hero__frame-5595 {
+    gap: 16px;
+  }
+  .hero__tagline {
+    font-size: 12px;
+  }
+  .hero__title {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  .hero__frame-5575 {
+    padding: 11px 18px;
+    font-size: 13px;
+    border-radius: 28px;
+    white-space: normal;
+    text-align: center;
+  }
+}

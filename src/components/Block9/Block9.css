@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Блок 9 — тёмный блок с фоновым фото, логотипом, 2 карточками и текстом
+
+   Обёртка — те же отступы от краёв страницы, что и у других блоков (1360px, 24px).
+
+   Где настроить отступы:
+   — .block9__wrapper     → margin-top, padding, max-width (как у block5, block6)
+   — .block9__inner       → padding: отступы контента от краёв блока
+   — .block9__frame        → gap: расстояние между верхним текстом, фото и нижним текстом
+   — .block9__header       → gap: расстояние между логотипом, линией и описанием
+   — .block9__logo         → gap: расстояние между иконкой и текстом «avenir team»
+   — .block9__cards        → gap: расстояние между двумя карточками
+   — .block9__footer       → margin: при необходимости подправить отступы у нижнего текста
+   ========================================================================== */
+
+/* Обёртка с отступами как у остальных блоков */
+.block9__wrapper {
+  margin: 120px auto 0;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block9 {
+  position: relative;
+  width: 100%;
+  min-height: 621px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 40px;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Фоновое фото: увеличенное, повёрнутое, размытое */
+.block9__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.block9__bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Контент поверх фона — здесь padding: отступы от краёв обёртки */
+.block9__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 48px 40px;
+}
+
+/* Единый фрейм: gap — расстояние между верхним текстом, фото и нижним текстом */
+.block9__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+}
+
+/* Верхний фрейм: gap — расстояние между логотипом, линией и описанием */
+.block9__header {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+
+/* gap — расстояние между иконкой (Rectangle 7) и текстом «avenir team» */
+.block9__logo {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  flex-shrink: 0;
+}
+
+.block9__logo-icon {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.block9__logo-text {
+  display: block;
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.block9__header-line {
+  width: 4px;
+  height: 44px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.30);
+  border-radius: 2px;
+}
+
+.block9__header-desc {
+  margin: 0;
+  width: 578px;
+  max-width: 100%;
+  color: #FFF;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+}
+
+/* Две карточки в одну линию */
+.block9__cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 40px;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Карточка по макету: за 4+ года работы */
+.block9__card {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 305px;
+  position: relative;
+  padding: 34px 42px 40px;
+  border-radius: 32px;
+  background-color: rgba(36, 36, 36, 0.6);
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: left;
+}
+
+.block9__card-content {
+  position: relative;
+  z-index: 1;
+  max-width: 496px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.block9__card-title {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-main), Manrope, sans-serif;
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0.87;
+  letter-spacing: -0.04em;
+}
+
+.block9__card-title-accent {
+  font-size: clamp(56px, 8vw, 128px);
+  color: #cbb5ff;
+}
+
+.block9__card--specialists .block9__card-title-accent {
+  color: #BEBEBE;
+}
+
+.block9__card-desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-main), Manrope, sans-serif;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Графика в правом верхнем углу, обрезается по краю карточки */
+.block9__card-deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  max-width: 320px;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.block9__card-deco img {
+  width: auto;
+  height: 110%;
+  max-height: none;
+  object-fit: contain;
+  object-position: top right;
+  transform: translate(8%, -5%);
+}
+
+.block9__card-img {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 32px;
+}
+
+/* Нижний текст */
+.block9__footer {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 708px; /* ширина под макет 1440px, сужается на меньших экранах */
+  text-align: center;
+  color: rgba(255, 255, 255, 0.60);
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+}
+
+/* Адаптив: те же отступы настраиваются под разные ширины экрана */
+@media (max-width: 1024px) {
+  .block9__wrapper {
+    margin-top: 96px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block9 {
+    min-height: 560px;
+  }
+
+  .block9__inner {
+    padding: 32px 24px 32px;
+  }
+
+  .block9__frame {
+    gap: 28px;
+  }
+
+  .block9__header {
+    gap: 24px;
+  }
+
+  .block9__header-desc {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .block9__wrapper {
+    margin-top: 80px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block9 {
+    border-radius: 32px;
+    min-height: auto;
+  }
+
+  .block9__inner {
+    padding: 28px 20px 28px;
+  }
+
+  .block9__frame {
+    gap: 24px;
+  }
+
+  .block9__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .block9__header-line {
+    height: 3px;
+    width: 44px;
+  }
+
+  .block9__cards {
+    gap: 24px;
+  }
+
+  .block9__card {
+    min-height: 280px;
+    padding: 28px 32px 32px;
+  }
+
+  .block9__card-content {
+    max-width: 100%;
+  }
+
+  .block9__card-title {
+    font-size: 44px;
+  }
+
+  .block9__card-title-accent {
+    font-size: 72px;
+  }
+
+  .block9__card-desc {
+    font-size: 18px;
+  }
+
+  .block9__card-deco {
+    width: 45%;
+    max-width: 180px;
+  }
+
+  .block9__card-deco img {
+    height: 100%;
+    transform: translate(5%, 0);
+  }
+
+  .block9__card-img {
+    max-width: 100%;
+  }
+
+  .block9__footer {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block9__wrapper {
+    margin-top: 64px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block9 {
+    border-radius: 24px;
+  }
+
+  .block9__inner {
+    padding: 24px 16px 24px;
+  }
+
+  .block9__frame {
+    gap: 20px;
+  }
+
+  .block9__cards {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .block9__card {
+    flex: none;
+    min-height: 260px;
+    padding: 24px 20px 28px;
+  }
+
+  .block9__card-title {
+    font-size: 32px;
+  }
+
+  .block9__card-title-accent {
+    font-size: 56px;
+  }
+
+  .block9__card-desc {
+    font-size: 16px;
+  }
+
+  .block9__card-deco {
+    width: 50%;
+    max-width: 140px;
+  }
+
+  .block9__card-deco img {
+    height: 100%;
+    transform: translate(10%, -5%);
+  }
+
+  .block9__card-img {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .block9__logo {
+    gap: 14px; /* логотип: расстояние между иконкой и текстом */
+  }
+
+  .block9__logo-icon {
+    height: 36px;
+  }
+
+  .block9__logo-text {
+    height: 20px;
+  }
+
+  .block9__header-desc,
+  .block9__footer {
+    font-size: 16px;
+  }
+}

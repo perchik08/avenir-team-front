@@ -1,0 +1,513 @@
+.cases-page {
+  background: #ffffff;
+  color: #101114;
+  min-height: 100vh;
+  padding-bottom: 88px;
+}
+
+.cases-page__hero,
+.cases-page__browser {
+  margin: 0 auto;
+  max-width: var(--container-max);
+  padding-left: var(--page-padding-x);
+  padding-right: var(--page-padding-x);
+}
+
+.cases-page__hero {
+  padding-top: 56px;
+  padding-bottom: 36px;
+}
+
+.cases-page__breadcrumbs {
+  align-items: center;
+  color: #666b75;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.cases-page__breadcrumbs a {
+  text-decoration: none;
+}
+
+.cases-page__breadcrumbs a:hover {
+  color: #101114;
+}
+
+.cases-page__intro {
+  max-width: 780px;
+}
+
+.cases-page__eyebrow {
+  color: #6a5cff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.cases-page__title {
+  font-size: var(--type-page-title);
+  line-height: 0.98;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.cases-page__description {
+  color: #4d535f;
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 24px 0 0;
+  max-width: 720px;
+}
+
+.cases-page__controls {
+  border-bottom: 1px solid #e6e8ec;
+  border-top: 1px solid #e6e8ec;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  margin-bottom: 32px;
+  padding: 24px 0;
+}
+
+.cases-page__search-label {
+  display: grid;
+  gap: 8px;
+}
+
+.cases-page__search-text {
+  color: #636975;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cases-page__search {
+  background: #f6f7f9;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  color: #101114;
+  min-height: 52px;
+  outline: none;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.cases-page__search:focus {
+  border-color: #6a5cff;
+  box-shadow: 0 0 0 3px rgba(106, 92, 255, 0.16);
+}
+
+.cases-page__tags {
+  align-content: end;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cases-page__tag {
+  background: #f0f2f5;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #30333a;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.cases-page__tag:hover {
+  background: #e8ebf0;
+}
+
+.cases-page__tag_active {
+  background: #101114;
+  color: #ffffff;
+}
+
+.case-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-card {
+  min-width: 0;
+}
+
+.case-card__link {
+  border: 1px solid #e4e6ea;
+  border-radius: 8px;
+  color: inherit;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.case-card__link:hover {
+  border-color: #c6cad2;
+  transform: translateY(-2px);
+}
+
+.case-card__image-wrap {
+  aspect-ratio: 64 / 42;
+  background: #f1f2f5;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.case-card__image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.case-card__body {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.case-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.case-card__tag {
+  background: #f0f2f5;
+  border-radius: 999px;
+  color: #4d535f;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+
+.case-card__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.case-card__description {
+  color: #4d535f;
+  line-height: 1.55;
+}
+
+.case-card__meta {
+  color: #727884;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.cases-page__empty {
+  align-items: center;
+  background: #f6f7f9;
+  border: 1px solid #e4e6ea;
+  border-radius: 8px;
+  color: #4d535f;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  min-height: 220px;
+  padding: 32px;
+  text-align: center;
+}
+
+.breadcrumbs {
+  color: #666b75;
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.breadcrumbs__list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs__item {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.breadcrumbs__link {
+  text-decoration: none;
+}
+
+.breadcrumbs__link:hover {
+  color: #101114;
+}
+
+.breadcrumbs__current {
+  overflow-wrap: anywhere;
+}
+
+.breadcrumbs__separator {
+  color: #a0a5af;
+}
+
+.case-detail {
+  background: #ffffff;
+  color: #101114;
+  min-height: 100vh;
+  padding-bottom: 96px;
+}
+
+.case-detail__hero,
+.case-detail__body {
+  margin: 0 auto;
+  max-width: var(--container-max);
+  padding-left: var(--page-padding-x);
+  padding-right: var(--page-padding-x);
+}
+
+.case-detail__hero {
+  padding-top: 56px;
+}
+
+.case-detail__hero-grid {
+  align-items: end;
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+}
+
+.case-detail__intro {
+  max-width: 820px;
+}
+
+.case-detail__eyebrow {
+  color: #6a5cff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.case-detail__title {
+  font-size: var(--type-page-title);
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+}
+
+.case-detail__description {
+  color: #4d535f;
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 24px 0 0;
+  max-width: 760px;
+}
+
+.case-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.case-detail__tag {
+  background: #f0f2f5;
+  border-radius: 999px;
+  color: #4d535f;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+}
+
+.case-detail__meta {
+  border-top: 1px solid #e2e5ea;
+  margin: 0;
+}
+
+.case-detail__meta-row {
+  border-bottom: 1px solid #e2e5ea;
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.case-detail__meta dt {
+  color: #747b87;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.case-detail__meta dd {
+  color: #101114;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.case-detail__cover {
+  aspect-ratio: 2 / 1;
+  background: #f1f2f5;
+  border-radius: 8px;
+  margin-top: 48px;
+  overflow: hidden;
+  position: relative;
+}
+
+.case-detail__cover-img,
+.case-detail__gallery-img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.case-detail__body {
+  display: grid;
+  gap: 44px;
+  max-width: 980px;
+  padding-top: 56px;
+}
+
+.case-detail__content {
+  min-width: 0;
+}
+
+.case-detail__section {
+  border-top: 1px solid #e2e5ea;
+  padding-top: 32px;
+}
+
+.case-detail__section-title {
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.case-detail__gallery {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.case-detail__gallery-item {
+  aspect-ratio: 64 / 42;
+  background: #f1f2f5;
+  border-radius: 8px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.case-detail__links {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-detail__links a {
+  align-items: center;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  display: flex;
+  min-height: 52px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+
+.case-detail__links a:hover {
+  border-color: #b7beca;
+}
+
+.case-detail__footer {
+  border-top: 1px solid #e2e5ea;
+  padding-top: 32px;
+}
+
+@media (max-width: 1024px) {
+  .cases-page__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .cases-page__tags {
+    justify-content: flex-start;
+  }
+
+  .case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-detail__hero-grid {
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cases-page__hero,
+  .cases-page__browser {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .cases-page__hero {
+    padding-top: 36px;
+  }
+
+  .cases-page__description {
+    font-size: 17px;
+  }
+
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 28px;
+  }
+
+  .case-detail__hero,
+  .case-detail__body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .case-detail__hero {
+    padding-top: 36px;
+  }
+
+  .case-detail__description {
+    font-size: 17px;
+  }
+
+  .case-detail__cover {
+    aspect-ratio: 4 / 3;
+    margin-top: 36px;
+  }
+
+  .case-detail__body {
+    padding-top: 40px;
+  }
+
+  .case-detail__gallery {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": {
+    "singularName": "tag",
+    "pluralName": "tags",
+    "displayName": "Tag",
+    "description": "Reusable taxonomy tag for blog articles and case studies"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "unique": true
+    },
+    "scope": {
+      "type": "enumeration",
+      "enum": [
+        "blog",
+        "case",
+        "shared"
+      ],
+      "default": "shared"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

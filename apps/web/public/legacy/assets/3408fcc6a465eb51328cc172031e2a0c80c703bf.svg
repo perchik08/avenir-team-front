@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 615.305 525" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 12" filter="url(#filter0_f_2_1710)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M409.843 262.5H352.5V281.652V362.419C352.5 369.367 358.133 375 365.081 375H452.724C459.672 375 465.305 369.367 465.305 362.419V275.081C465.305 268.133 459.672 262.5 452.724 262.5H409.843Z" fill="var(--fill-0, #0F0F10)"/>
+<path d="M152.82 298.361C150.996 300.605 150 303.408 150 306.299V362.419C150 369.367 155.633 375 162.581 375H225.299C228.972 375 232.461 373.395 234.851 370.606L323.733 266.894C326.123 264.105 329.612 262.5 333.285 262.5H352.5V224.531V162.581C352.5 155.633 346.867 150 339.919 150H279.456C275.67 150 272.084 151.705 269.695 154.643L152.82 298.361Z" fill="var(--fill-0, #0F0F10)"/>
+</g>
+<defs>
+<filter id="filter0_f_2_1710" x="0" y="0" width="615.305" height="525" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="75" result="effect1_foregroundBlur_2_1710"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Блок 5 — технологический стек (заголовок + 2 строки логотипов)
+   ========================================================================== */
+
+.block5 {
+  margin: 120px auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block5__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--safe-container-max);
+  min-height: 314px;
+  margin-inline: auto;
+  padding-inline: var(--safe-container-padding);
+  box-sizing: border-box;
+}
+
+.block5__title {
+  width: 708px;
+  max-width: 100%;
+  margin: 0;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: var(--type-section-title);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: -1px;
+}
+
+.block5__logos {
+  margin-top: 56px;
+  width: 100%;
+  min-height: 175.607px;
+  /* Сетка 2×5: 2 строки по 5 иконок, каждая нижняя строго под верхней */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  column-gap: 40px;
+  row-gap: 24px;
+}
+
+/* Обёртка для надёжного hover по ячейке */
+.block5__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  cursor: default;
+}
+
+/* Масштаб и выравнивание логотипов */
+.block5__logo {
+  max-height: 100px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.9);
+  opacity: 0.85;
+  transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+}
+
+.block5__logo-wrap:hover .block5__logo {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Пастельные цвета компании при наведении */
+.block5__logo-wrap--react:hover .block5__logo { filter: grayscale(0) sepia(0.4) hue-rotate(185deg) saturate(1.8) brightness(1.05); }
+.block5__logo-wrap--next:hover .block5__logo  { filter: grayscale(0) sepia(0.35) hue-rotate(210deg) saturate(1.6) brightness(1); }
+.block5__logo-wrap--vk:hover .block5__logo    { filter: grayscale(0) sepia(0.35) hue-rotate(210deg) saturate(1.5) brightness(1.02); }
+.block5__logo-wrap--angular:hover .block5__logo { filter: grayscale(0) sepia(0.4) hue-rotate(350deg) saturate(2) brightness(1.02); }
+.block5__logo-wrap--vue:hover .block5__logo    { filter: grayscale(0) sepia(0.4) hue-rotate(130deg) saturate(1.8) brightness(1.02); }
+.block5__logo-wrap--python:hover .block5__logo { filter: grayscale(0) sepia(0.4) hue-rotate(205deg) saturate(1.8) brightness(1.02); }
+.block5__logo-wrap--node:hover .block5__logo   { filter: grayscale(0) sepia(0.4) hue-rotate(115deg) saturate(1.8) brightness(1.02); }
+.block5__logo-wrap--php:hover .block5__logo    { filter: grayscale(0) sepia(0.35) hue-rotate(255deg) saturate(1.6) brightness(1.02); }
+.block5__logo-wrap--java:hover .block5__logo   { filter: grayscale(0) sepia(0.4) hue-rotate(25deg) saturate(2) brightness(1.05); }
+.block5__logo-wrap--go:hover .block5__logo     { filter: grayscale(0) sepia(0.4) hue-rotate(190deg) saturate(1.8) brightness(1.02); }
+
+@media (max-width: 1024px) {
+  .block5 {
+    margin-top: 96px;
+  }
+  .block5__inner {
+    width: 100%;
+  }
+  .block5__title {
+    font-size: var(--type-section-title);
+  }
+  .block5__logos {
+    column-gap: 32px;
+    row-gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block5 {
+    margin-top: 80px;
+  }
+  .block5__title {
+    font-size: var(--type-section-title-compact);
+  }
+  .block5__logo {
+    max-height: 40px;
+  }
+}
+
+/* 550px и меньше — 5 строк по 2 иконки, с плавным уменьшением масштаба */
+@media (max-width: 550px) {
+  .block5__logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 иконки в строке, всего 5 строк */
+    column-gap: 24px;
+    row-gap: 20px;
+  }
+  .block5__logo {
+    max-height: 36px; /* чуть меньше, чем на планшете; ниже 480px сработает правило max-height: 32px */
+  }
+}
+
+@media (max-width: 480px) {
+  .block5 {
+    margin-top: 64px;
+  }
+  .block5__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+  .block5__logo {
+    max-height: 32px;
+  }
+}
+

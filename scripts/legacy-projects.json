@@ -1,0 +1,446 @@
+[
+  {
+    "id": 1,
+    "title": "Winbi",
+    "slug": "winbi",
+    "description": "Сайт и мобильное приложение по аукциону недвижимости",
+    "task": "Интегрировать команду разработки в проект заказчика и разработать веб-сайт и мобильное приложение по аукциону недвижимости",
+    "goal": "Создать стартап по аукциону недвижимости",
+    "result": "Создали MVP сервиса и запустили в Google Play и App Store",
+    "clientName": "Winbi",
+    "industry": "Недвижимость",
+    "projectType": "Web + mobile app",
+    "date": null,
+    "tags": ["proptech", "web", "mobile"],
+    "links": [
+      { "label": "Ссылка на сайт", "href": "#" },
+      { "label": "App Store", "href": "#" },
+      { "label": "Google Play", "href": "#" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/winbi.png",
+      "mediaLibraryHint": "Upload winbi.png to Strapi Media Library and map project id 1 manually when needed."
+    }
+  },
+  {
+    "id": 2,
+    "title": "Pinme",
+    "slug": "pinme",
+    "description": "Календарик для частных мастеров по ведению услуг",
+    "task": "Спроектировать и разработать MVP календаря для самозанятых мастеров: запись клиентов по слотам, управление услугами/графиком и напоминания",
+    "goal": "Создать стартап по сегменту частных мастеров на самозанятости",
+    "result": "Проанализировали рынок, ЦА. Проверили гипотезу на прототипе, реализовали MVP",
+    "clientName": "Pinme",
+    "industry": "Сервисы для самозанятых",
+    "projectType": "Mobile app",
+    "date": null,
+    "tags": ["mobile", "startup", "booking"],
+    "links": [
+      { "label": "RuStore", "href": "https://www.rustore.ru/catalog/app/com.pinme" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/pinme.png",
+      "mediaLibraryHint": "Upload pinme.png to Strapi Media Library and map project id 2 manually when needed."
+    }
+  },
+  {
+    "id": 3,
+    "title": "Гата",
+    "slug": "gata-platform",
+    "description": "Платформа предоставляет полный доступ к участию в электронных торгах.",
+    "task": "Сделать главное приложение с аграрными торговыми ауционами",
+    "goal": "Запустить продукт",
+    "result": "Проанализировали рынок, ЦА. Разработали мобильное приложение и выпустили на всех платформах",
+    "clientName": "Гата",
+    "industry": "Аграрные торги",
+    "projectType": "Mobile app",
+    "date": null,
+    "tags": ["mobile", "auction", "marketplace"],
+    "links": [
+      { "label": "Ссылка на сайт", "href": "#" },
+      { "label": "RuStore", "href": "#" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/gata.png",
+      "mediaLibraryHint": "Upload gata.png to Strapi Media Library and map project id 3 manually when needed."
+    }
+  },
+  {
+    "id": 4,
+    "title": "Тенис",
+    "slug": "tennis-courts-booking",
+    "description": "Мобильное приложение по бронированию кортов для тенниса",
+    "task": "Сделать мобильное приложение для бронирования кортов",
+    "goal": "Создать мобильное приложение по аренде теннисных кортов",
+    "result": "Создали приложение и запустили в Google Play и App Store",
+    "clientName": "Тенис",
+    "industry": "Спорт",
+    "projectType": "Mobile app",
+    "date": null,
+    "tags": ["mobile", "booking", "sport"],
+    "links": [
+      { "label": "RuStore", "href": "#" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/tennis.png",
+      "mediaLibraryHint": "Upload tennis.png to Strapi Media Library and map project id 4 manually when needed."
+    }
+  },
+  {
+    "id": 5,
+    "title": "Факультет экономики и управления КубГУ",
+    "slug": "kubsu-economics-faculty",
+    "description": "Сайт факультета.",
+    "task": "Сделать сайт Экономического факультета для Абитуриентов и Магистрантов",
+    "goal": "Создать сайт для абитуриентов и магистрантов для увеличения поступивших на факультет",
+    "result": "Создали сайт, увеличили лояльность к кафедре и кол-во поступивших на направления кафедры",
+    "clientName": "КубГУ",
+    "industry": "Образование",
+    "projectType": "Website",
+    "date": null,
+    "tags": ["web", "education"],
+    "links": [
+      { "label": "Ссылка на сайт", "href": "#" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/econom.png",
+      "mediaLibraryHint": "Upload econom.png to Strapi Media Library and map project id 5 manually when needed."
+    }
+  },
+  {
+    "id": 6,
+    "title": "Сайт-турагентство по Магадану",
+    "slug": "kolyma-travel-agency",
+    "description": "Сайт турагентства.",
+    "task": "Сделать сайт для компании, продающей туры по Колыме, и Админ-панель к сайту",
+    "goal": "Увеличить кол-во продаж на разные туры и создать админ-панель для редакции данных на сайте",
+    "result": "Создали сайт с админ-панелью, увеличили продажи на 26%",
+    "clientName": "Турагентство по Магадану",
+    "industry": "Туризм",
+    "projectType": "Website + admin panel",
+    "date": null,
+    "tags": ["web", "travel", "cms"],
+    "links": [
+      { "label": "Ссылка на сайт", "href": "#" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/calama.png",
+      "mediaLibraryHint": "Upload calama.png to Strapi Media Library and map project id 6 manually when needed."
+    }
+  },
+  {
+    "id": 7,
+    "title": "AIPSOUND",
+    "slug": "aipsound",
+    "description": "Музыкальная платформа с уникальными функциями для пользователей и артистов.",
+    "task": "Сделать лендинг студии звукозаписи для российского и зарубежного рынка",
+    "goal": "Увеличить кол-во заявок на запись и обработку звука или песни среди премиум-сегмента",
+    "result": "Создали сайт под премиум-сегмент и увеличили продажи на 30%",
+    "clientName": "AIPSOUND",
+    "industry": "Музыка",
+    "projectType": "Landing page",
+    "date": null,
+    "tags": ["web", "music", "landing"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 8,
+    "title": "VK Рандомайзер победителей",
+    "slug": "vk-random-winner",
+    "description": "Инструмент для определения победителей в ВК-группах.",
+    "task": "Сделать серию мини-апов для удобного создания и контроля розыгрышей, а также участия в них",
+    "goal": "Создать мини-ап для создания и управления розыгрышами",
+    "result": "Сделали мини-ап по созданию и контролю розыгрыша с возможностью рекламы своих розыгрышей, админ-панелью и рекламным кабинетом.",
+    "clientName": "VK Рандомайзер победителей",
+    "industry": "Социальные сети",
+    "projectType": "VK Mini App",
+    "date": null,
+    "tags": ["vk-mini-app", "automation", "advertising"],
+    "links": [
+      { "label": "VK mini Apps", "href": "https://vk.com/app53488132#/" }
+    ],
+    "image": {
+      "assetPath": "src/assets/projects/vk-random.png",
+      "mediaLibraryHint": "Upload vk-random.png to Strapi Media Library and map project id 8 manually when needed."
+    }
+  },
+  {
+    "id": 9,
+    "title": "Таск-трекер",
+    "slug": "task-tracker",
+    "description": "Инструмент для управления задачами, разработанный нашей командой.",
+    "task": "Сделать мини-ап по личному планированию задач",
+    "goal": "Упростить и наладить планирование задач",
+    "result": "Сделали мини-ап по созданию задач",
+    "clientName": "Таск-трекер",
+    "industry": "Продуктивность",
+    "projectType": "VK Mini App",
+    "date": null,
+    "tags": ["vk-mini-app", "productivity"],
+    "links": [
+      { "label": "Ссылка", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 10,
+    "title": "ОкиДоки",
+    "slug": "okidoki",
+    "description": "Сервис для быстрого составления смет",
+    "task": "Сделать мобильное приложение по составлению смет и актов",
+    "goal": "Создать стартап по быстрому формированию смет и актов",
+    "result": "Проанализировали рынок, ЦА. Проверили гипотезу на прототипе, реализовали MVP",
+    "clientName": "ОкиДоки",
+    "industry": "Строительство",
+    "projectType": "Mobile app",
+    "date": null,
+    "tags": ["mobile", "startup", "construction"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 11,
+    "title": "ВК — SOUP AVENIR",
+    "slug": "soup-avenir",
+    "description": "Пет-проект, демонстрирующий наши компетенции в создании мини-приложений.",
+    "task": "Протестировать гипотезу по запуску продукта по созданию своих тур-маршрутов",
+    "goal": "Создать приложение по созданию увлекательных тур-маршрутов",
+    "result": "Создали за неделю прототип и проверили гипотезу",
+    "clientName": "SOUP AVENIR",
+    "industry": "Туризм",
+    "projectType": "VK Mini App",
+    "date": null,
+    "tags": ["vk-mini-app", "travel", "prototype"],
+    "links": [
+      { "label": "VK mini Apps", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 12,
+    "title": "CL — Редизайн приложения",
+    "slug": "cl-app-redesign",
+    "description": "Редизайн приложения CL LAB для увеличения конверсий в продажу подписок",
+    "task": "Сделать редизайн CL LAB: провести UX-аудит, спроектировать новые сценарии подписки/оплаты, собрать интерактивные прототипы и передать дизайн-систему в разработку.",
+    "goal": "Создать новый дизайн приложения для увеличения конверсий в покупку",
+    "result": "Создали редизайн приложения, что по тестам увеличил бы конверсию на 22%",
+    "clientName": "CL LAB",
+    "industry": "Mobile services",
+    "projectType": "UX/UI redesign",
+    "date": null,
+    "tags": ["design", "mobile", "conversion"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 13,
+    "title": "Clear Vision",
+    "slug": "clear-vision",
+    "description": "Система по определению и контролю перевозимых отходов на основе ИИ",
+    "task": "Разработать ИИ-модуль распознавания типов отходов по фото/видео и веб-панель мониторинга перевозок (реестр рейсов, алерты о нарушениях).",
+    "goal": "Создать сервис по контролю перевозимых отходов по городу Москвы",
+    "result": "Создали ИИ по распознаванию отходов и сервис по контролю их перевозки с точностью 92%",
+    "clientName": "Clear Vision",
+    "industry": "Городские сервисы",
+    "projectType": "AI + web platform",
+    "date": null,
+    "tags": ["ai", "web", "govtech"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 14,
+    "title": "RUSSPASS — Дополнение к продукту",
+    "slug": "russpass-product-extension",
+    "description": "Функциональные дополнения к приложению RUSSPASS",
+    "task": "Реализовать функциональные дополнения: улучшенный каталог и карточки, персональные офферы, новую воронку оплаты и аналитику для роста конверсии.",
+    "goal": "Обновить дизайн приложения для увеличения конверсий в покупку",
+    "result": "Создали доп. функции для увеличения продаж и ср. чека",
+    "clientName": "RUSSPASS",
+    "industry": "Туризм",
+    "projectType": "Product extension",
+    "date": null,
+    "tags": ["mobile", "travel", "conversion"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 15,
+    "title": "На колесах",
+    "slug": "na-kolesakh",
+    "description": "Туристическое приложение для путешествий на автодоме",
+    "task": "Создать прототип приложения для бронирования стоянок автодомов: карта мест, фильтры, бронирование слотов, отзывы и офлайн-доступ",
+    "goal": "Создать приложение по бронированию зон для остановок для водителей домов на колёсах",
+    "result": "Создали за неделю прототип и проверили гипотезу",
+    "clientName": "На колесах",
+    "industry": "Туризм",
+    "projectType": "Mobile prototype",
+    "date": null,
+    "tags": ["mobile", "travel", "prototype"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 16,
+    "title": "Айбилд",
+    "slug": "aibuild",
+    "description": "Строительный сервис по контролю работы на стройобъекте",
+    "task": "Сделать систему компьютерного зрения для контроля ТБ: детекция людей/СИЗ, отслеживание опасных зон, журнал нарушений и дашборд прораба.",
+    "goal": "Сделать ИИ по контролю соблюдения правил безопасности на объекте",
+    "result": "Создали ИИ по распознаванию людей на стройке, их техоснащения и соблюдения правил безопасности с точностью 90%",
+    "clientName": "Айбилд",
+    "industry": "Строительство",
+    "projectType": "AI + dashboard",
+    "date": null,
+    "tags": ["ai", "construction", "safety"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 17,
+    "title": "НАЁМ",
+    "slug": "nayom",
+    "description": "HR-проект: анализирует мимику, жесты, тон голоса и содержание речи для личностного профиля кандидата. Данные сравниваются с моделями OCEAN и MBTI.",
+    "task": "Разработать сервис анализа видео- и аудиоинтервью: извлечение мимики/жестов/паралингвистики, семантический разбор речи и построение профиля по OCEAN/MBTI для рекрутёра.",
+    "goal": "Создать стартап по ускорению отбора кандидатов HR-рекрутерами",
+    "result": "Создали ИИ по распознаванию мимики, эмоций, тона, тембра и поведения человека с учётом контекста вопроса с точностью 93%",
+    "clientName": "НАЁМ",
+    "industry": "HRTech",
+    "projectType": "AI startup",
+    "date": null,
+    "tags": ["ai", "hrtech", "startup"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 18,
+    "title": "A_Образование",
+    "slug": "a-education",
+    "description": "Личный репетитор абитуриента",
+    "task": "Собрать персонального репетитора: диагностика знаний, адаптивный план занятий, ежедневные задания, напоминания и трекинг прогресса.",
+    "goal": "Создать удобный сервис для обучения школьникам и абитуриентам",
+    "result": "Создали за неделю прототип и проверили гипотезу",
+    "clientName": "A_Образование",
+    "industry": "EdTech",
+    "projectType": "Prototype",
+    "date": null,
+    "tags": ["education", "edtech", "prototype"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 19,
+    "title": "Анаполис",
+    "slug": "anapolis",
+    "description": "Мобильное туристическое приложение для Анапы (прототип в рамках конкурсной программы)",
+    "task": "Подготовить концепт и редизайн туристического приложения Анапы: маршруты/события/бронирования, прототип и пользовательское тестирование лояльности.",
+    "goal": "Создать обновлённое приложение города Анапа",
+    "result": "Предложили редизайн приложения для Анапы, который по тестам увеличил бы лояльность к городу на 13%",
+    "clientName": "Анаполис",
+    "industry": "Туризм",
+    "projectType": "Mobile prototype",
+    "date": null,
+    "tags": ["mobile", "travel", "prototype"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 20,
+    "title": "Распознавание животных",
+    "slug": "wildlife-recognition-ai",
+    "description": "ИИ по распознаванию животных по фото с фотоловушек",
+    "task": "Обучить модель классификации видов по снимкам фотоловушек и разработать интерфейс для разметки и аналитики наблюдений.",
+    "goal": "Создать ИИ по распознаванию животных, их типов и классов",
+    "result": "Создали ИИ по распознаванию животных, их типов и классов с фотоловушки с точностью 94%",
+    "clientName": "Распознавание животных",
+    "industry": "Computer vision",
+    "projectType": "AI model",
+    "date": null,
+    "tags": ["ai", "computer-vision"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  },
+  {
+    "id": 21,
+    "title": "Мин.Здрав",
+    "slug": "minzdrav-nutrition-survey",
+    "description": "Веб-сервис в виде опроса, который показывает качество питания и даёт официальную рекомендацию",
+    "task": "Сделать веб-опросник здорового питания, который в конце выдаёт рекомендации по питанию",
+    "goal": "Создать веб-сервис для врачей и пользователей по анализу своего питания и получению официальных рекомендаций",
+    "result": "Сделали веб-сервис и интегрировали в 1 клинику для теста эффективности, после передали наработки на поддержку и дальнейшее развитие университету при Мин. здравоохранения",
+    "clientName": "Мин.Здрав",
+    "industry": "HealthTech",
+    "projectType": "Web service",
+    "date": null,
+    "tags": ["web", "healthtech", "survey"],
+    "links": [
+      { "label": "Figma", "href": "#" }
+    ],
+    "image": {
+      "assetPath": null,
+      "mediaLibraryHint": "No imported legacy image; use Strapi fallback or upload a new cover manually."
+    }
+  }
+]

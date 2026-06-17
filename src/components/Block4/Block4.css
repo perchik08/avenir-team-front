@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Блок 4 — поэтапно. Этап 1: задний фон — текст «Avenir заботится обо всём»
+   ========================================================================== */
+
+/* Блок 4 — высота 850px, отступ от блока 3 = 0, размытие не обрезается */
+.block4 {
+  position: relative;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-x);
+  width: 100%;
+  max-width: none;
+  height: 850px;
+  box-sizing: border-box;
+  overflow: visible; /* дымка не упирается в границу, blur не обрезается */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ellipse 5 — дымка по центру блока, поверх текста */
+.block4__ellipse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 803px;
+  height: 268px;
+  border-radius: 803px;
+  background: #717171;
+  filter: blur(200px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Обёртка изображения по центру */
+.block4__center-img-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Изображение по центру блока 4 — уменьшено, чтобы не накладываться на пункты */
+.block4__center-img {
+  width: 280px;
+  height: 274px;
+  max-width: 90vw;
+  aspect-ratio: 193 / 189;
+  object-fit: contain;
+  animation: block4-spin 20s linear infinite;
+}
+
+@keyframes block4-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Обёртки кнопок: --under = над дымкой, под фото (z-index 3); --over = поверх фото (z-index 5) */
+.block4__buttons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.block4__buttons--under {
+  z-index: 3;
+}
+.block4__buttons--over {
+  z-index: 5;
+}
+.block4__buttons .block4__btn {
+  pointer-events: auto;
+}
+
+/*
+  Кнопки блока 4 — единая конфигурация для всех 7 кнопок.
+  Редактировать: min-height (высота кнопки), padding, .block4__btn-icon (размер иконки).
+  Сейчас: высота 56px, иконка 40×40px, отступы 8px от верха/низа до иконки.
+*/
+.block4__btn {
+  position: absolute;
+  min-width: 0;
+  min-height: 56px;
+  display: inline-flex;
+  padding: 8px 8px 8px 32px;
+  align-items: center;
+  gap: 20px;
+  border-radius: 40px;
+  background: #242424;
+  box-shadow:
+    0 100px 147px 0 rgba(0, 0, 0, 0.15),
+    0 41.778px 61.413px 0 rgba(0, 0, 0, 0.11),
+    0 22.336px 32.834px 0 rgba(0, 0, 0, 0.09),
+    0 12.522px 18.407px 0 rgba(0, 0, 0, 0.08),
+    0 6.65px 9.776px 0 rgba(0, 0, 0, 0.06),
+    0 2.767px 4.068px 0 rgba(0, 0, 0, 0.04);
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, filter 0.25s ease;
+  box-sizing: border-box;
+}
+.block4__btn--centered {
+  transform: translateX(-50%);
+}
+.block4__btn:hover {
+  transform: translateY(-6px);
+  background: #353535;
+  color: #f0f0f0;
+}
+.block4__btn--centered:hover {
+  transform: translate(-50%, -6px);
+}
+.block4__btn-text {
+  white-space: nowrap;
+}
+.block4__btn-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Текст по центру блока, под дымкой (typewriter эффект) */
+.block4__bg-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  color: rgba(0, 0, 0, 0.16);
+  font-family: var(--font-main);
+  font-size: clamp(56px, 5.8vw, 88px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: -0.5px;
+  pointer-events: none;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Мигающий курсор во время набора */
+.block4__bg-text-cursor {
+  animation: block4-cursor-blink 0.8s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes block4-cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* 1440px и ниже — плавное соразмерное уменьшение текста, дымки, бублика и кнопок */
+@media (max-width: 1440px) {
+  /* Бублик (центральное изображение): на 1440 делаем крупнее, до 320px */
+  .block4__center-img {
+    width: min(24vw, 320px);
+    height: auto;
+  }
+
+  /* Дымка: масштабируем овал пропорционально, сохраняя соотношение сторон */
+  .block4__ellipse {
+    width: min(58vw, 803px);
+    aspect-ratio: 803 / 268;
+    height: auto;
+  }
+
+  /* Кнопки: крупнее на 1440 */
+  .block4__btn {
+    min-height: clamp(44px, 4vw, 56px);
+    font-size: clamp(16px, 1.45vw, 20px);
+  }
+
+  /* Иконка в кнопках */
+  .block4__btn-icon {
+    width: clamp(28px, 2.9vw, 40px);
+    height: clamp(28px, 2.9vw, 40px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .block4__bg-text {
+    font-size: clamp(36px, 5.5vw, 64px);
+    white-space: normal;
+    text-align: center;
+  }
+  /* На 1024px делаем центральное фото и кнопки крупнее */
+  .block4__center-img {
+    width: min(27vw, 280px);
+    height: auto;
+  }
+  .block4__ellipse {
+    width: min(58vw, 803px);
+    aspect-ratio: 803 / 268;
+    height: auto;
+  }
+  .block4__btn {
+    min-height: clamp(44px, 4.2vw, 56px);
+    font-size: clamp(16px, 1.5vw, 20px);
+  }
+  .block4__btn-icon {
+    width: clamp(28px, 3vw, 40px);
+    height: clamp(28px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 768px) {
+  .block4 {
+    height: 600px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block4__center-img {
+    width: min(200px, 45vw);
+    height: auto;
+  }
+  .block4__ellipse {
+    width: min(803px, 90vw);
+    height: 220px;
+    border-radius: 50%;
+  }
+  .block4__bg-text {
+    font-size: clamp(40px, 12vw, 72px);
+    letter-spacing: -0.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block4 {
+    height: 500px;
+    padding: 0 var(--page-padding-x);
+  }
+  .block4__center-img {
+    width: min(280px, 90vw);
+    height: auto;
+  }
+  .block4__ellipse {
+    width: min(600px, 95vw);
+    height: 180px;
+  }
+  .block4__bg-text {
+    font-size: clamp(28px, 10vw, 48px);
+    letter-spacing: 0;
+  }
+}
+
+/* 788px и меньше — крутящееся фото уменьшаем; скрываем только кнопку «Миграция в облако» */
+@media (max-width: 788px) {
+  .block4__btn--migration {
+    display: none;
+  }
+  .block4__center-img {
+    width: min(200px, 45vw);
+    height: auto;
+  }
+}
+
+/* 600px и меньше — фото ещё меньше */
+@media (max-width: 600px) {
+  .block4__center-img {
+    width: min(220px, 50vw);
+    height: auto;
+  }
+}
+
+/* 720px и меньше — полностью скрываем 4 блок,
+   чтобы он не мешал мобильной вёрстке ниже */
+@media (max-width: 720px) {
+  .block4 {
+    display: none;
+  }
+}

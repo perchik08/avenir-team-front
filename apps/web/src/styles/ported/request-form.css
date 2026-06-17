@@ -1,0 +1,159 @@
+/* Стили формы заявки (используются на странице «О компании» и везде, где не задан classPrefix block11) */
+
+.request-form {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 20px 16px 16px;
+  align-items: stretch;
+  gap: 10px;
+  border-radius: 40px;
+  background: #fff;
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+}
+
+.request-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.request-form__label {
+  color: #414348;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.request-form__input {
+  display: flex;
+  height: 50px;
+  padding: 19px 16px;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  border: none;
+  border-radius: 57px;
+  background: #f5f5f5;
+  color: #414348;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+
+.request-form__input::placeholder {
+  color: #98a0b8;
+}
+
+.request-form__input:focus {
+  outline: 2px solid #c7b5ff;
+  outline-offset: 2px;
+}
+
+.request-form__select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(15, 15, 16, 0.48) 50%),
+    linear-gradient(135deg, rgba(15, 15, 16, 0.48) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 21px,
+    calc(100% - 14px) 21px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 42px;
+}
+
+.request-form__textarea {
+  display: flex;
+  min-height: 108px;
+  padding: 19px 16px;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+  border: none;
+  border-radius: 24px;
+  background: #f5f5f5;
+  color: #414348;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.request-form__textarea::placeholder {
+  color: #98a0b8;
+}
+
+.request-form__textarea:focus {
+  outline: 2px solid #c7b5ff;
+  outline-offset: 2px;
+}
+
+.request-form__disclaimer {
+  margin: 0;
+  color: #98a0b8;
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.request-form__captcha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.request-form__captcha-error {
+  margin: 0;
+  color: #d3455b;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.request-form__submit {
+  display: flex;
+  padding: 19px 47px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  border: none;
+  border-radius: 50px;
+  background: #242424;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+  box-sizing: border-box;
+}
+
+.request-form__submit:disabled,
+.block11__submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.request-form__submit:hover,
+.block11__submit:hover {
+  filter: brightness(1.1);
+}
+
+.request-form__submit:disabled:hover,
+.block11__submit:disabled:hover {
+  filter: none;
+}

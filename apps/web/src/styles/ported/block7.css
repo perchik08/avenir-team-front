@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Блок 7 — «Наши работы»: карточки проектов в стиле Figma (тёмная панель + медиа)
+   ========================================================================== */
+
+.block7 {
+  margin: 120px auto 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.block7__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+}
+
+.block7__header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--safe-container-max);
+  margin-inline: auto;
+  padding-inline: var(--safe-container-padding);
+  box-sizing: border-box;
+}
+
+.block7__title {
+  margin: 0;
+  max-width: 60%;
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: var(--font-main);
+  font-size: var(--type-section-title);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 116%;
+  letter-spacing: -1px;
+}
+
+.block7__btn {
+  display: flex;
+  padding: 18.953px 47.382px;
+  justify-content: center;
+  align-items: center;
+  gap: 11.845px;
+  border-radius: 49.751px;
+  background: linear-gradient(229deg, #CBB5FF 5.88%, #666 107.96%), #8158FF;
+  color: #FFF;
+  font-family: var(--font-main);
+  font-size: 18.953px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 99%;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.block7__btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Список проектов */
+.block7__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.block7__item {
+  margin: 0;
+}
+
+/* Карточка проекта — на всю ширину блока */
+.block7__card {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #252525;
+  min-height: 560px;
+  box-sizing: border-box;
+}
+
+/* Scroll-reveal анимация карточек */
+.block7__card_animated {
+  opacity: 0;
+  transform: translateY(60px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.block7__card_visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== Стили карточки (все проекты) ===== */
+.block7__card_winbi {
+  text-decoration: none;
+  color: inherit;
+}
+
+.block7__card-winbi-inner {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 560px;
+}
+
+.block7__card-winbi-content {
+  position: relative;
+  flex: 0 0 48%;
+  max-width: 48%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.block7__card-winbi-title {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #fff;
+}
+
+.block7__card-winbi-paragraph {
+  margin: 0;
+  font-size: clamp(14px, 2.5vw, 18px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+}
+
+.block7__card-winbi-label {
+  font-size: 18px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #fff;
+}
+
+.block7__card-winbi-label:nth-of-type(1) {
+  margin-top: 8px;
+}
+
+.block7__card-winbi-label_goal {
+  margin-top: 16px;
+}
+
+.block7__card-winbi-text {
+  margin: 0;
+  font-size: clamp(13px, 1.8vw, 15px);
+  letter-spacing: 0;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.block7__card-winbi-result {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: radial-gradient(126.61% 120.34% at 35.61% 103.5%, #cbb5ff, #666),
+    linear-gradient(#bababa, #bababa);
+  box-sizing: border-box;
+}
+
+.block7__card-winbi-result .block7__card-winbi-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.block7__card-winbi-mvp {
+  margin: 0;
+  font-size: clamp(13px, 1.8vw, 15px);
+  letter-spacing: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* Десктоп: фото справа, большой отступ сверху */
+.block7__card-winbi-media {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  left: 50%;
+  overflow: hidden;
+  border-radius: 24px 0 0 0;
+  z-index: 0;
+}
+
+/* Кнопка «Подробнее» — в верхний правый угол карточки (десктоп) */
+.block7__card-winbi-more {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.block7__card-winbi-more_desktop {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+}
+
+.block7__card-winbi-more_mobile {
+  display: none;
+}
+
+.block7__card-winbi-header {
+  display: block;
+}
+
+.block7__card-winbi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 24px 0 0 0;
+}
+
+.block7__card-winbi-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d2a35 0%, #1f1d24 50%, #252525 100%);
+  border-radius: 24px 0 0 0;
+}
+
+/* Планшет и мобильные: фото сверху, текст снизу */
+@media (max-width: 900px) {
+  .block7__card {
+    min-height: auto;
+  }
+
+  .block7__card-winbi-inner {
+    flex-direction: column;
+    padding-top: 0;
+    min-height: auto;
+  }
+
+  .block7__card-winbi-content {
+    flex: none;
+    max-width: none;
+    order: 1;
+    padding: 20px 20px 24px;
+  }
+
+  .block7__card-winbi-media {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    order: -1;
+    width: 100%;
+    height: 240px;
+    min-height: 240px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .block7__card-winbi-img {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .block7 {
+    margin-top: 96px;
+  }
+
+  .block7__title {
+    font-size: var(--type-section-title);
+  }
+
+  .block7__btn {
+    padding: 16px 40px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .block7 {
+    margin-top: 80px;
+  }
+
+  .block7__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .block7__title {
+    max-width: 100%;
+    font-size: var(--type-section-title-compact);
+  }
+
+  .block7__btn {
+    min-height: 44px;
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+
+  .block7__list {
+    gap: 24px;
+  }
+
+  /* Карточки: фото сверху, «Подробнее» в одну строку с названием, без отступов */
+  .block7__card-winbi-more_desktop {
+    display: none;
+  }
+
+  .block7__card-winbi-more_mobile {
+    display: inline;
+    flex-shrink: 0;
+  }
+
+  .block7__card-winbi-header {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .block7__card-winbi-title {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .block7__card-winbi-inner {
+    padding: 0;
+  }
+
+  .block7__card-winbi-content {
+    padding: 16px 16px 20px;
+    gap: 8px;
+  }
+
+  .block7__card-winbi-media {
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block7 {
+    margin-top: 64px;
+  }
+
+  .block7__inner {
+    gap: 28px;
+  }
+
+  .block7__title {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+
+  .block7__btn {
+    padding: 14px 32px;
+    font-size: 15px;
+    border-radius: 42px;
+  }
+
+  .block7__list {
+    gap: 20px;
+  }
+
+  .block7__card {
+    border-radius: 20px;
+  }
+
+  /* Карточки на узких экранах — фото сверху */
+  .block7__card_winbi {
+    min-height: 500px;
+  }
+
+  .block7__card-winbi-inner {
+    min-height: 500px;
+  }
+
+  .block7__card-winbi-media {
+    height: 200px;
+    min-height: 200px;
+  }
+
+  .block7__card-winbi-content {
+    padding: 12px 16px 20px;
+  }
+
+  .block7__card-winbi-result {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 425px) {
+  .block7__card-winbi-media {
+    height: 260px;
+    min-height: 260px;
+  }
+
+  .block7__card-winbi-content {
+    padding: 12px 12px 16px;
+  }
+}
